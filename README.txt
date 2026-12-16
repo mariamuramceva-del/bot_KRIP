@@ -1,0 +1,1 @@
+KRIP сайт. Откройте index.html для просмотра. Для публикации бесплатно используйте GitHub Pages: загрузите index.html в репозиторий, затем Settings → Pages → Deploy from a branch → main/root. Это презентационный сайт; живые таблицы пока не подключены к базе бота. Discord-профиль в ссылке сейчас использует Application ID, замените на ваш User ID.
