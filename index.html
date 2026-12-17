@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09060f"><title>KRIP — портал Discord-бота</title>
+<meta name="theme-color" content="#09060f">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="KRIP — игровой Discord-бот: экономика, игры, бонусы и рейтинги.">
+<link rel="icon" type="image/png" href="krip.png">
+<link rel="apple-touch-icon" href="krip.png">
+<link rel="preload" as="image" href="krip.png" fetchpriority="high"><title>KRIP — портал Discord-бота</title>
 <style>
 /* Use local system fonts: no third-party font request can block first render. */
 :root{--bg:#080710;--panel:#121020;--panel2:#191329;--purple:#8b5cf6;--pink:#d946ef;--red:#f0445c;--text:#f7f3ff;--muted:#aaa3c1;--line:#ffffff18}
@@ -225,7 +230,7 @@ body.light-mode header{background:#ffffffdd}
 })();
 </script>
 <header><div class="wrap"><nav><a class="logo" href="#top">K<span>R</span>IP</a><div class="links"><a href="#features">Возможности</a><a href="#games">Игры</a><a href="#leaders">Рейтинги</a><a href="#panels">Панели</a><a href="#creator">Создатель</a></div><a class="btn red" href="#invite">＋ Добавить бота</a></nav></div></header>
-<main id="top"><section class="hero"><div class="wrap"><span class="tag">DISCORD BOT · ECONOMY · GAMES</span><h1>Твой сервер.<br><em>Твои правила.</em></h1><p>KRIP — игровой Discord-бот с виртуальной экономикой, казино, ежедневными наградами, рейтингами, активностью и инструментами для сообщества.</p><div class="actions"><a class="btn" href="#invite">＋ Добавить KRIP</a><a class="btn alt" href="#features">Изучить возможности ↓</a></div><div class="hero-mark"><img src="krip.png" alt="Зелёный маскот KRIP"></div></div></section>
+<main id="top"><section class="hero"><div class="wrap"><span class="tag">DISCORD BOT · ECONOMY · GAMES</span><h1>Твой сервер.<br><em>Твои правила.</em></h1><p>KRIP — игровой Discord-бот с виртуальной экономикой, казино, ежедневными наградами, рейтингами, активностью и инструментами для сообщества.</p><div class="actions"><a class="btn" href="#invite">＋ Добавить KRIP</a><a class="btn alt" href="#features">Изучить возможности ↓</a></div><div class="hero-mark"><img src="krip.png" alt="Зелёный маскот KRIP" width="150" height="150" decoding="async" fetchpriority="high"></div></div></section>
 <section id="features"><div class="wrap"><div class="head"><h2>Возможности KRIP</h2><p>Нажми на любую карточку — откроется подробное описание и пример того, как это выглядит в Discord.</p></div><div class="grid" id="featureGrid"></div></div></section>
 <section id="games"><div class="wrap"><div class="head"><h2>Игровой зал</h2><p>Ставки, азарт и игровые панели — выбирай режим и изучай механику.</p></div><div class="filters"><button class="filter active" data-filter="all">Все игры</button><button class="filter" data-filter="casino">Казино</button><button class="filter" data-filter="multiplayer">Мультиплеер</button></div><div class="grid" id="gameGrid"></div></div></section>
 <section id="leaders"><div class="wrap"><div class="head"><h2>Рейтинги и награды</h2><p>Соревнуйся с участниками сервера и попадай в ТОП-10.</p></div><div class="grid" id="leaderGrid"></div></div></section>
@@ -312,10 +317,29 @@ setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
 (()=> {
  const body=document.body;
  const dark=document.getElementById('darkTheme'), light=document.getElementById('lightTheme');
- const setTheme=(mode)=>{const isLight=mode==='light';body.classList.toggle('light-mode',isLight);dark?.setAttribute('aria-pressed',String(!isLight));light?.setAttribute('aria-pressed',String(isLight));};
- dark?.addEventListener('click',()=>setTheme('dark'));
- light?.addEventListener('click',()=>setTheme('light'));
- setTheme(body.classList.contains('light-mode')?'light':'dark');
+ const setTheme=(mode,save=true)=>{
+   const isLight=mode==='light';
+   body.classList.toggle('light-mode',isLight);
+   body.dataset.kripTheme=isLight?'light':'dark';
+   body.style.colorScheme=isLight?'light':'dark';
+   dark?.setAttribute('aria-pressed',String(!isLight));
+   light?.setAttribute('aria-pressed',String(isLight));
+   if(save){try{localStorage.setItem('krip-theme',isLight?'light':'dark');}catch(_){}}
+ };
+ let savedTheme='';
+ try{savedTheme=localStorage.getItem('krip-theme')||'';}catch(_){}
+ const initialTheme=savedTheme==='light'||savedTheme==='dark'?savedTheme:'dark';
+ setTheme(initialTheme,false);
+ // Delegated handling survives if the appearance controls are re-rendered.
+ document.addEventListener('click',event=>{
+   const button=event.target.closest('#darkTheme,#lightTheme');
+   if(!button)return;
+   event.preventDefault();
+   setTheme(button.id==='lightTheme'?'light':'dark');
+ });
+ addEventListener('storage',event=>{
+   if(event.key==='krip-theme'&&(event.newValue==='light'||event.newValue==='dark'))setTheme(event.newValue,false);
+ });
  // Keep labels as plain text; avoiding hundreds of decorative spans reduces DOM/layout work.
  const selector=document.getElementById('particleStyle');
  const dots=[];const N=matchMedia('(max-width: 700px)').matches?10:20;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow',pointerActive=false;
@@ -476,6 +500,57 @@ body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important}
 header,main,footer{position:relative;z-index:1}
 @media(max-width:700px){.krip-sakura-tree{width:105px;height:52vh;opacity:.2}.krip-sakura-tree.left{left:-34px}.krip-sakura-tree.right{right:-34px}.krip-sakura-petal:nth-child(n+93){display:none!important}}
 @media(prefers-reduced-motion:reduce){.krip-sakura-tree,.krip-sakura-petal{display:none!important}}
+
+/* Cross-browser theme and icon fallbacks. */
+:root{color-scheme:dark light}
+.ico,.hero-mark,.modalhead h2,.discord-mock .embed h4,.bot-tag{
+ font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","Twemoji Mozilla",sans-serif;
+}
+.ico{font-size:32px;line-height:1.35;min-height:42px}
+button,.btn,select{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #c084fc!important;outline-offset:3px}
+body.light-mode{
+ --bg:#f4f2fa;--panel:#fff;--panel2:#ece8f5;--text:#211832;--muted:#625a73;--line:#24163a24;
+ background:radial-gradient(ellipse at 80% -10%,#d9c4ff77,transparent 42%),radial-gradient(ellipse at 0 50%,#f6c6df66,transparent 35%),var(--bg)!important;
+ color:var(--text)!important;
+}
+body.light-mode:before{opacity:.12}
+body.light-mode header{background:#ffffffed!important;border-color:#24163a20!important}
+body.light-mode .card,body.light-mode .feature,body.light-mode .detail,body.light-mode .detail-main,
+body.light-mode .detail-brand,body.light-mode .detail-list .detail{
+ background:linear-gradient(145deg,#fff,#f0edf8)!important;color:#211832!important;border-color:#24163a20!important;
+}
+body.light-mode .card p,body.light-mode .feature p,body.light-mode .head p,
+body.light-mode .modalcontent p,body.light-mode .detail span{color:#625a73!important}
+body.light-mode .cta{background:linear-gradient(120deg,#eee4ff,#f9e8f0)!important;color:#211832!important;border-color:#24163a20!important}
+body.light-mode .cta p{color:#625a73!important}
+body.light-mode .filters .filter{background:#fff!important;color:#514765!important;border-color:#24163a25!important}
+body.light-mode .filters .filter.active,body.light-mode .filters .filter:hover{background:#e5d8ff!important;color:#211832!important}
+body.light-mode .theme-widget{background:#fffF!important;border-color:#24163a24!important;box-shadow:0 8px 26px #24163a18!important}
+body.light-mode .theme-widget button{background:#eee9f7!important;color:#211832!important}
+body.light-mode .theme-widget button[aria-pressed="true"]{background:#ded0ff!important;outline:1px solid #9874d8}
+body.light-mode .modal{background:#24163a66!important}
+body.light-mode .modalbox{background:#fff!important;color:#211832!important;border-color:#9c7bc955!important}
+body.light-mode .modalhead{background:#f8f5fc!important;border-color:#24163a20!important}
+body.light-mode .modalhead h2,body.light-mode .modalcontent h3{color:#211832!important}
+body.light-mode .modalcontent{color:#211832!important}
+body.light-mode .modalmock,body.light-mode .discord-mock,body.light-mode .discord-field,
+body.light-mode .mock,body.light-mode .mockrow,body.light-mode .shop-mock>div{
+ background:#f0edf6!important;color:#211832!important;border-color:#24163a20!important;
+}
+body.light-mode .discord-mock .mocktitle,body.light-mode .discord-mock .embed h4{color:#211832!important}
+body.light-mode .discord-mock .mocksub,body.light-mode .discord-mock .embed p{color:#625a73!important}
+body.light-mode .demo-result{background:#e9e2f5!important;color:#211832!important;border-color:#a78bfa55!important}
+body.light-mode .leader-row{background:#f5f1fb!important;color:#211832!important;border-color:#24163a20!important}
+body.light-mode .wish input,body.light-mode .wish textarea{background:#fff!important;color:#211832!important;border-color:#24163a30!important}
+body.light-mode .wish input::placeholder,body.light-mode .wish textarea::placeholder{color:#81778f!important}
+body.light-mode #wishNotice{background:#eee7fa!important;color:#392b50!important;border-color:#a78bfa55!important}
+body.light-mode footer{color:#625a73!important;border-color:#24163a20!important}
+@media(prefers-reduced-motion:reduce){
+ .krip-particle,.krip-sakura-petal,.krip-sakura-tree{display:none!important}
+ .card,.btn,button{transition:none!important}
+}
+
 </style>
 
 </html>
