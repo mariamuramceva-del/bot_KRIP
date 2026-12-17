@@ -199,7 +199,7 @@ body.light-mode header{background:#ffffffdd}
 <body><aside class="theme-widget" aria-label="Переключение темы"><button id="darkTheme" type="button">🌙 Тёмная</button><button id="lightTheme" type="button">☀️ Светлая</button>
 <label class="particle-choice">✨ Частицы
 <select id="particleStyle" aria-label="Выбор эффекта частиц">
-<option value="follow">След за мышью</option><option value="spark">Искры</option><option value="snow">Снежинки</option><option value="bubbles">Пузырьки</option><option value="stars">Звёзды</option><option value="firefly">Светлячки</option><option value="hearts">Сердечки</option><option value="comet">Кометы</option><option value="orbit">Орбитальный след</option><option value="off">Без частиц</option>
+<optgroup label="Лёгкие эффекты"><option value="follow">След за мышью</option><option value="spark">Искры</option><option value="stars">Звёзды</option><option value="firefly">Светлячки</option><option value="comet">Кометы</option><option value="orbit">Орбитальный след</option><option value="magic">Магическая пыль</option></optgroup><optgroup label="Природа"><option value="snow">Снежинки</option><option value="bubbles">Пузырьки</option><option value="hearts">Сердечки</option><option value="sakura">Лепестки сакуры</option><option value="leaves">Осенние листья</option><option value="rain">Тихий дождь</option><option value="aurora">Северное сияние</option></optgroup><optgroup label="Весёлые"><option value="confetti">Конфетти</option><option value="matrix">Неоновые символы</option><option value="diamonds">Алмазы</option><option value="spiral">Спираль</option><option value="fire">Огоньки</option></optgroup><option value="off">Без частиц</option>
 </select></label></aside>
 <div class="loader" id="loader"><div class="loadbox"><div class="loadlogo">KRIP</div><div>Загружаем игровой портал</div><div class="loadbar"><i></i></div><small style="color:#aaa">Экономика · Игры · Сообщество</small></div></div>
 <header><div class="wrap"><nav><a class="logo" href="#top">K<span>R</span>IP</a><div class="links"><a href="#features">Возможности</a><a href="#games">Игры</a><a href="#leaders">Рейтинги</a><a href="#panels">Панели</a><a href="#creator">Создатель</a></div><a class="btn red" href="#invite">＋ Добавить бота</a></nav></div></header>
@@ -237,11 +237,11 @@ const actions=d.type==='game'?['Сделать ход','Забрать выиг�
 const content=d.mock||d.desc;
 let fields='';
 if(d.type==='game'&&d.title==='Мины') fields='<div class="discord-field"><b>Поле 5×5</b><div class="mine-grid">'+Array.from({length:25},(_,i)=>`<button class="mine-cell" data-cell="${i}">■</button>`).join('')+'</div><p>Множитель <strong id="mockMultiplier">x1.00</strong> · Ставка <strong>250 KRIP</strong></p></div>';
-else if(d.type==='leader') fields='<div class="discord-field"><b>🏆 Таблица лидеров</b><ol class="discord-top"><li>🥇 KRIP_Master <span>12 450</span></li><li>🥈 ShadowFox <span>9 820</span></li><li>🥉 Alba <span>7 500</span></li><li>4. Player_04 <span>6 210</span></li><li>5. Player_05 <span>5 900</span></li></ol></div>';
-else if(d.title.includes('Профиль')) fields='<div class="discord-field profile-mock"><div class="avatar">A</div><div><b>Alba</b><p>Баланс: 7 500 KRIP<br>Победы: 42 · Игры: 86<br>Место в рейтинге: #3</p></div></div>';
+else if(d.type==='leader') fields='<div class="discord-field"><b>🏆 Таблица лидеров</b><ol class="discord-top"><li>🥇 KRIP_Master <span>12 450</span></li><li>🥈 ShadowFox <span>9 820</span></li><li>🥉 KRIP <span>7 500</span></li><li>4. Player_04 <span>6 210</span></li><li>5. Player_05 <span>5 900</span></li></ol></div>';
+else if(d.title.includes('Профиль')) fields='<div class="discord-field profile-mock"><div class="avatar">A</div><div><b>KRIP</b><p>Баланс: 7 500 KRIP<br>Победы: 42 · Игры: 86<br>Место в рейтинге: #3</p></div></div>';
 else if(d.title.includes('Магазин')) fields='<div class="discord-field shop-mock"><div>🎁 VIP статус <small>2 500 KRIP</small></div><div>🍀 Удача x2 <small>1 200 KRIP</small></div><div>✨ Рамка профиля <small>800 KRIP</small></div></div>';
 else if(d.title.includes('Бонус')) fields='<div class="discord-field"><b>🎁 Ежедневный бонус</b><p>Награда сегодня: <strong>+500 KRIP</strong><br>Следующий бонус: через 23:59:59</p></div>';
-else if(d.title.includes('Экономика')) fields='<div class="discord-field"><b>💰 Баланс пользователя</b><p>Alba · <strong>7 500 KRIP</strong><br>Ставки: 100 / 250 / 500 / своя сумма</p></div>';
+else if(d.title.includes('Экономика')) fields='<div class="discord-field"><b>💰 Баланс пользователя</b><p>KRIP · <strong>7 500 KRIP</strong><br>Ставки: 100 / 250 / 500 / своя сумма</p></div>';
 else if(d.title.includes('Модерация')) fields='<div class="discord-field"><b>🛡️ Панель управления</b><p>Проверка прав: Администратор<br>Инструменты: Участники · Техработы · Логи</p></div>';
 else if(d.type==='panel') fields='<div class="discord-field"><b>Выберите раздел</b><div class="mockbuttons"><button class="demo-action" data-demo="0">🎮 Казино</button><button class="demo-action" data-demo="1">🎁 Бонус</button><button class="demo-action" data-demo="2">📋 Основные</button></div></div>';
 return `<div class="modalmock discord-mock"><div class="mockhead"><div class="avatar">K</div><div><div class="mocktitle">KRIP BOT <span class="bot-tag">БОТ</span></div><div class="mocksub">Пример сообщения в Discord · #бот-команды</div></div></div><div class="embed"><h4>${d.icon} ${d.title}</h4><p>${content.replace(/\n/g,'<br>')}</p>${fields}<div class="mockbuttons">${actions.map((a,i)=>`<button class="demo-action" data-demo="${i}">${a}</button>`).join('')}</div><div class="demo-result" id="demoResult">Нажми Discord-кнопку ниже, чтобы посмотреть пример реакции.</div><p style="font-size:12px">Визуальная интерактивная демонстрация. Реальные действия выполняются в Discord-боте.</p></div></div>`;
@@ -258,19 +258,24 @@ document.addEventListener('click',e=>{
   if(!demo)return;
   const d=currentModalData||data[0],r=document.getElementById('demoResult');
   if(!r)return;
-  const responses={
-    '0':`✅ ${d.title}: раздел открыт. В настоящем боте здесь появится персональное меню.`,
-    '1':`🎮 ${d.title}: действие выполнено в демо. Результат обновлён на экране.`,
-    '2':`↩️ ${d.title}: показан следующий экран/возврат в меню.`
+  const action=Number(demo.dataset.demo), title=d.title;
+  const gameResults={
+    'Мины':()=>{r.textContent=action===0?'💎 Демо-раунд: открой любую клетку поля 5×5. Каждая безопасная клетка повышает множитель.':action===1?'💰 Выигрыш забран! Тестовый результат: +362 KRIP. Баланс демо обновлён.':'🔄 Новый раунд Мины запущен. Поле готово к следующему выбору.';},
+    'Кости':()=>{const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);r.textContent=`🎲 Твой бросок: ${a} · KRIP: ${b}. ${a>b?'Победа в тестовом раунде! +500 KRIP':a===b?'Ничья! Ставка возвращена.':'Тестовый раунд проигран.'}`;},
+    'Слоты':()=>{const s=['🍒','💎','🍀','⭐','7️⃣'];const x=[0,1,2].map(()=>s[Math.floor(Math.random()*s.length)]);r.textContent=`🎰 ${x.join(' | ')} · ${x[0]===x[1]||x[1]===x[2]?'Комбинация совпала — тестовый выигрыш!':'Нет совпадения — попробуй ещё.'}`;},
+    'Три сундука':()=>{const pick=action+1,prize=1+Math.floor(Math.random()*3);r.textContent=`🧰 Выбран сундук ${pick}. ${pick===prize?'🎁 Внутри приз! +750 KRIP (демо).':'Сундук пуст. Приз был в сундуке '+prize+'. Попробуй ещё раз!'}`;},
+    'Мультиплеер':()=>{r.textContent=action===0?'🎡 Ты присоединился к комнате KRIP-042. Игроков: 4/5.':action===1?'🚀 Демо-раунд запущен! Участники готовы, ставки зафиксированы.':'↩️ Возврат в список игровых комнат.';}
   };
-  if(d.type==='game'){r.textContent=demo.dataset.demo==='1'?`💰 Выигрыш зафиксирован! Демонстрационный баланс +${Math.floor(250*Math.random())} KRIP. Кнопки повторной игры и возврата доступны.`:demo.dataset.demo==='2'?`🔄 Новый раунд ${d.title} готов. Ставка 250 KRIP выбрана.`:`🎮 ${d.title}: раунд запущен. Игровое поле и результат показаны в Discord-макете.`;}
-  else if(d.type==='leader'){r.textContent=demo.dataset.demo==='1'?'👤 Твой демо-результат: Alba · место #3 · 7 500 KRIP.':'🏆 ТОП обновлён! Показан список участников и их показатели.';}
-  else if(d.title.includes('Бонус')){r.textContent=demo.dataset.demo==='0'?'🎁 Бонус получен в демо: +500 KRIP.':'⏱️ Следующий бонус доступен через 23:59:59 (пример).';}
-  else if(d.title.includes('Магазин')){r.textContent=demo.dataset.demo==='1'?'🛍️ Покупка в демо подтверждена. Предмет добавлен в инвентарь.':'🛍️ Открыт каталог виртуальных предметов KRIP.';}
-  else if(d.title.includes('Профиль')){r.textContent='👤 Профиль Alba открыт: баланс, статистика и позиция в рейтинге показаны в Discord-макете.';}
-  else if(d.title.includes('Экономика')){r.textContent=demo.dataset.demo==='1'?'💸 Демо-перевод выполнен: 100 KRIP отправлено участнику.':'💰 Баланс и варианты ставок отображены в макете.';}
-  else if(d.title.includes('Модерация')){r.textContent='🛡️ Доступ проверен. Панель показывает инструменты, доступные администратору в демо.';}
-  else{r.textContent=responses[demo.dataset.demo]||`✨ Демо-действие «${demo.textContent.trim()}» в разделе ${d.title} показано.`;}
+  if(gameResults[title]){gameResults[title]();return;}
+  if(d.type==='leader'){r.textContent=action===0?'🏆 ТОП обновлён: KRIP_Master 12 450 · ShadowFox 9 820 · KRIP 7 500.':action===1?'👤 Твой демо-профиль: место #3, 7 500 KRIP, 42 победы.':'🔄 Таблица рейтинга обновлена в симуляции.';return;}
+  if(title.includes('Бонус')){r.textContent=action===0?'🎁 Бонус получен в демо: +500 KRIP. Новый таймер: 23:59:59.':action===1?'⏱️ Следующая награда доступна через 23 ч 59 мин.':'💰 Тестовый баланс: 8 000 KRIP (до бонуса 7 500).';return;}
+  if(title.includes('Магазин')){r.textContent=action===0?'🛍️ Каталог: VIP статус 2 500 · Удача x2 1 200 · Рамка 800 KRIP.':action===1?'✅ Демо-покупка оформлена: предмет «Удача x2» добавлен в инвентарь.':'🎒 Инвентарь: VIP статус, Удача x2, рамка профиля (тестовые данные).';return;}
+  if(title.includes('Профиль')){r.textContent=action===0?'👤 Профиль KRIP открыт: баланс 7 500 · 42 победы · 86 игр.':action===1?'📊 Статистика: winrate 48,8% · серия 4 победы · всего 86 игр.':'🏆 Рейтинг: #3 на сервере в тестовой таблице.';return;}
+  if(title.includes('Модерация')){r.textContent=action===0?'🛡️ Демо-панель модерации: участники, логи, настройки и техработы.':action===1?'🔐 Тест проверки прав: роль Администратор — доступ разрешён.':'⚙️ Демо-техработы: статус переключён на «Плановое обслуживание» (только симуляция).';return;}
+  if(title.includes('Экономика')){r.textContent=action===0?'💰 Баланс KRIP: 7 500 виртуальных монет (тестовые данные).':action===1?'💸 Демо-перевод 250 KRIP участнику Player_04 выполнен.':'🎯 Ставка выбрана: 250 KRIP. Доступно 7 500.';return;}
+  if(title.includes('Активность')){r.textContent=action===0?'💬 ТОП активности: KRIP 1 240 сообщений · Player_04 980 · ShadowFox 760.':action===1?'📈 Твоя активность: 286 сообщений, место #7 (тестовые данные).':'🔄 Рейтинг сообщений пересчитан в демо.';return;}
+  if(d.type==='panel'){r.textContent=action===0?'🎮 Панель казино открыта: Мины · Кости · Слоты · Три сундука · Мультиплеер.':action===1?'🎁 Панель бонусов: ежедневная награда +500 KRIP и таймер.':'📋 Справочник KRIP: экономика, профиль, игры, рейтинги, модерация и чат-активность.';return;}
+  r.textContent=`✨ Демо «${title}»: ${demo.textContent.trim()} — показан соответствующий экран и тестовый результат.`;
 });
 document.addEventListener('click',e=>{const cell=e.target.closest('.mine-cell');if(!cell)return;if(cell.textContent!=='■')return;const safe=Math.random()>.18;cell.textContent=safe?'💎':'💣';cell.style.background=safe?'#248046':'#b42335';const mult=document.getElementById('mockMultiplier');if(mult&&safe){const n=(parseFloat(mult.textContent.replace('x',''))*1.22).toFixed(2);mult.textContent='x'+n;}if(!safe){const r=document.getElementById('demoResult');if(r)r.textContent='💥 Попалась мина! Раунд завершён. Это демонстрационный результат.';}else{const r=document.getElementById('demoResult');if(r)r.textContent='💎 Безопасная клетка! Множитель увеличен. Можно продолжить или забрать выигрыш.';}});
 function close(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.body.style.overflow='';currentModalData=null;}document.getElementById('closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -285,8 +290,10 @@ setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
 (()=> {
  const body=document.body;
  const dark=document.getElementById('darkTheme'), light=document.getElementById('lightTheme');
- dark?.addEventListener('click',()=>body.classList.remove('light-mode'));
- light?.addEventListener('click',()=>body.classList.add('light-mode'));
+ const setTheme=(mode)=>{const isLight=mode==='light';body.classList.toggle('light-mode',isLight);dark?.setAttribute('aria-pressed',String(!isLight));light?.setAttribute('aria-pressed',String(isLight));};
+ dark?.addEventListener('click',()=>setTheme('dark'));
+ light?.addEventListener('click',()=>setTheme('light'));
+ setTheme(body.classList.contains('light-mode')?'light':'dark');
  // Wrap text in short interactive labels only; avoids heavy DOM-wide character effects.
  document.querySelectorAll('h1,h2,h3,.logo,nav a,button,.card-title,.section-title').forEach(el=>{
    if(el.dataset.lettersDone)return; el.dataset.lettersDone='1'; el.classList.add('letter-hover');
@@ -295,24 +302,74 @@ setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
    nodes.forEach(node=>{const frag=document.createDocumentFragment(); for(const ch of node.nodeValue){if(ch===' '){frag.appendChild(document.createTextNode(' '));continue;}const s=document.createElement('span');s.className='krip-letter';s.textContent=ch;frag.appendChild(s);}node.parentNode.replaceChild(frag,node);});
  });
  const selector=document.getElementById('particleStyle');
- const dots=[];const N=18;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
- for(let i=0;i<N;i++){const el=document.createElement('i');el.className='krip-particle';body.appendChild(el);dots.push({el,x:Math.random()*innerWidth,y:Math.random()*innerHeight,p:Math.random()*6.28,v:Math.random()*1.3});}
- function paint(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced||style==='off'){dots.forEach(d=>d.el.style.display='none');return;} dots.forEach((d,i)=>{d.el.style.display='block';let x,y;
-  if(style==='follow'){x=mx+Math.sin(d.p)*((i%7)*7+15);y=my+Math.cos(d.p)*((i%6)*6+12);d.p+=.025;}
-  else {d.x+=Math.sin(d.p)*d.v;d.y-=d.v;d.p+=.02;if(d.y<-10){d.y=innerHeight+10;d.x=Math.random()*innerWidth;}if(d.x<0||d.x>innerWidth)d.x=Math.random()*innerWidth;x=d.x;y=d.y;}
-  d.el.style.transform=`translate3d(${x}px,${y}px,0)`;d.el.style.opacity=style==='snow'?'.65':'.4';
-  d.el.style.background=style==='snow'?'#e0f2fe':style==='bubbles'?'#67e8f9':style==='stars'?'#fde68a':style==='spark'?'#fb7185':style==='firefly'?'#bef264':style==='hearts'?'#fb7185':style==='comet'?'#38bdf8':style==='orbit'?'#c4b5fd':'#a78bfa';
-  d.el.style.boxShadow=['firefly','comet','orbit'].includes(style)?'0 0 12px '+d.el.style.background:'none';
-  d.el.textContent=style==='hearts'?'♥':style==='stars'?'✦':style==='comet'?'·':'';
-  d.el.style.fontSize=style==='hearts'?'10px':'5px';
-  d.el.style.width=d.el.style.height=style==='bubbles'?'8px':style==='snow'?'6px':style==='comet'?'3px':'4px';d.el.style.borderRadius=style==='snow'?'2px':'50%';
+ const dots=[];const N=14;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
+ const palettes={spark:'#fbbf24',snow:'#dbeafe',bubbles:'#7dd3fc',stars:'#fde68a',firefly:'#bef264',hearts:'#fb7185',comet:'#7dd3fc',orbit:'#c4b5fd',magic:'#d8b4fe',sakura:'#f9a8d4',leaves:'#a3e635',rain:'#93c5fd',aurora:'#5eead4',confetti:'#f9a8d4',matrix:'#86efac',diamonds:'#67e8f9',spiral:'#c4b5fd',fire:'#fb923c',follow:'#c4b5fd'};
+ const glyphs={stars:'✦',hearts:'♥',comet:'·',magic:'✧',sakura:'✿',leaves:'🍃',confetti:'✦',matrix:'01',diamonds:'◆',spiral:'✧',fire:'•'};
+ for(let i=0;i<N;i++){const el=document.createElement('i');el.className='krip-particle';body.appendChild(el);dots.push({el,x:Math.random()*innerWidth,y:Math.random()*innerHeight,p:Math.random()*6.28,v:.25+Math.random()*.42});}
+ function paint(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced||style==='off'){dots.forEach(d=>d.el.style.display='none');return;}dots.forEach((d,i)=>{d.el.style.display='block';let x,y;const drift=Math.sin(d.p)*.45;
+  if(style==='follow'){x=mx+Math.sin(d.p)*((i%4)*8+10);y=my+Math.cos(d.p)*((i%4)*7+9);d.p+=.035;}
+  else {d.x+=drift+(style==='rain'?0:Math.sin(d.p*.7)*.18);d.y+=style==='rain'?d.v*2.2:style==='aurora'?Math.sin(d.p)*.22-d.v*.25:-d.v*.45;d.p+=.035;if(d.y<-12||d.y>innerHeight+12){d.y=style==='rain'?-8:innerHeight+8;d.x=Math.random()*innerWidth;}if(d.x<-12||d.x>innerWidth+12)d.x=Math.random()*innerWidth;x=d.x;y=d.y;}
+  const color=palettes[style]||'#c4b5fd';d.el.style.color=color;d.el.style.background=['hearts','stars','comet','magic','sakura','leaves','confetti','matrix','diamonds','spiral','fire'].includes(style)?'transparent':color;
+  d.el.style.boxShadow=['firefly','comet','orbit','magic','aurora','fire'].includes(style)?`0 0 13px ${color}, 0 0 22px ${color}88`:'none';d.el.textContent=glyphs[style]||'';
+  d.el.style.fontSize=style==='matrix'?'12px':(['hearts','stars','magic','sakura','leaves','confetti','diamonds','spiral'].includes(style)?'15px':'9px');
+  const size=style==='bubbles'?9:style==='snow'?6:style==='rain'?4:6;d.el.style.width=d.el.style.height=size+'px';d.el.style.borderRadius=style==='snow'?'2px':style==='diamonds'?'1px':'50%';d.el.style.opacity=style==='follow'?'.78':style==='rain'?'.72':'.82';
+  if(style==='diamonds')d.el.style.transform=`translate3d(${x}px,${y}px,0) rotate(45deg)`;else d.el.style.transform=`translate3d(${x}px,${y}px,0)`;
  });}
  function tick(){paint();raf=0;}
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(style==='follow'&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
- selector?.addEventListener('change',()=>{style=selector.value;paint();});
- // Background motion is throttled to ~20fps and pauses in hidden tabs.
- let last=0;function loop(t){if(!document.hidden&&t-last>70){paint();last=t;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+ selector?.addEventListener('change',()=>{style=selector.value;paint();if(style!=='follow'&&style!=='off')requestAnimationFrame(loop);});
+ let last=0;function loop(t){if(style!=='follow'&&!document.hidden&&t-last>150){paint();last=t;}if(style==='follow'||document.hidden)return;requestAnimationFrame(loop);}requestAnimationFrame(loop);
  addEventListener('resize',()=>{mx=innerWidth/2;my=innerHeight/2;},{passive:true});
 })();
-</script></body>
+</script>
+<style>
+/* KRIP mascot interaction: eye-follow overlay + gentle laugh motion */
+.hero-mark{position:relative}
+.hero-mark img{animation:kripIdle 4s ease-in-out infinite;transform-origin:center bottom}
+.krip-eyes{position:absolute;left:50%;top:38%;width:32%;height:13%;transform:translateX(-50%);pointer-events:none}
+.krip-eye{position:absolute;width:18%;height:55%;border-radius:50%;background:#fff;box-shadow:0 0 4px #0005}
+.krip-eye:first-child{left:18%}.krip-eye:last-child{right:18%}
+.krip-pupil{position:absolute;left:38%;top:30%;width:35%;height:50%;background:#17251a;border-radius:50%;transition:transform .08s}
+.hero-mark.krip-laugh img{animation:kripLaugh .65s ease-in-out}
+@keyframes kripIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes kripLaugh{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-3deg) scale(1.03)}45%{transform:rotate(3deg) scale(1.04)}70%{transform:rotate(-2deg) scale(1.02)}}
+.krip-walker{position:fixed;right:auto;bottom:9px;left:-70px;width:48px;height:48px;border-radius:14px;overflow:hidden;border:1px solid #a855f7;background:#111;box-shadow:0 0 15px #8b5cf655;z-index:90;pointer-events:none;animation:kripWalkAcross 19s linear infinite}
+.krip-walker img{width:100%;height:100%;object-fit:cover;animation:kripStep .35s ease-in-out infinite alternate}
+@keyframes kripWalkAcross{0%{left:-60px;transform:scaleX(1)}48%{left:calc(100vw - 55px);transform:scaleX(1)}50%{left:calc(100vw - 55px);transform:scaleX(-1)}98%{left:-60px;transform:scaleX(-1)}100%{left:-60px;transform:scaleX(1)}}
+@keyframes kripStep{to{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.krip-walker,.hero-mark img{animation:none}}
+</style>
+<script>
+(()=>{const mark=document.querySelector('.hero-mark'),img=mark?.querySelector('img');if(!mark||!img)return;
+const eyes=document.createElement('div');eyes.className='krip-eyes';eyes.innerHTML='<i class="krip-eye"><b class="krip-pupil"></b></i><i class="krip-eye"><b class="krip-pupil"></b></i>';mark.appendChild(eyes);
+const pupils=eyes.querySelectorAll('.krip-pupil');addEventListener('mousemove',e=>{const r=img.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.42;const dx=Math.max(-4,Math.min(4,(e.clientX-cx)/35)),dy=Math.max(-3,Math.min(3,(e.clientY-cy)/35));pupils.forEach(p=>p.style.transform=`translate(${dx}px,${dy}px)`);},{passive:true});
+const laugh=()=>{mark.classList.remove('krip-laugh');void mark.offsetWidth;mark.classList.add('krip-laugh');setTimeout(()=>mark.classList.remove('krip-laugh'),700)};
+mark.addEventListener('click',laugh);setInterval(()=>{if(Math.random()<.35)laugh()},9000);
+const walker=document.createElement('div');walker.className='krip-walker';walker.setAttribute('aria-hidden','true');walker.innerHTML='<img src="krip.png" alt="">';document.body.appendChild(walker);
+})();
+</script>
+
+<style>
+/* Smooth, lightweight scrolling and responsive touch behavior */
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{overscroll-behavior-y:contain}
+section{scroll-margin-top:78px}
+.modalbox{overscroll-behavior:contain;scrollbar-gutter:stable}
+.card,.btn,button,select{touch-action:manipulation}
+.krip-particle{contain:layout style;will-change:transform}
+.krip-walker{will-change:left,transform}
+@media(max-width:700px){html{scroll-padding-top:68px}section{scroll-margin-top:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* Tiny appearance controls; particles remain vivid and easy to see */
+.theme-widget{position:fixed!important;top:12px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:1000!important;display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:3px!important;width:auto!important;max-width:min(360px,calc(100vw - 24px))!important;padding:4px 5px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:color-mix(in srgb,var(--panel) 90%,transparent)!important;box-shadow:0 3px 12px #0002!important;backdrop-filter:blur(10px)}
+.theme-widget button{min-height:23px!important;padding:3px 5px!important;font-size:9px!important;border-radius:7px!important;white-space:nowrap}
+.theme-widget .particle-choice{font-size:9px!important;padding:2px 4px!important;gap:3px!important;border-radius:8px!important}
+.theme-widget .particle-choice select{width:104px!important;max-width:104px!important;padding:3px 4px!important;font-size:9px!important}
+.krip-particle{filter:saturate(1.35) brightness(1.15);will-change:transform}
+@media(max-width:600px){.theme-widget{top:6px!important;right:6px!important;max-width:calc(100vw - 12px)!important;gap:2px!important;padding:3px!important}.theme-widget button{font-size:8px!important;padding:3px 4px!important}.theme-widget .particle-choice{font-size:8px!important;padding:2px 3px!important}.theme-widget .particle-choice select{width:88px!important;max-width:88px!important;font-size:8px!important}}
+@media(prefers-reduced-motion:reduce){.krip-particle{display:none!important}}
+</style>
+</body>
 </html>
