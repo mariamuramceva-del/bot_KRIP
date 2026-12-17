@@ -52,6 +52,20 @@ html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;over
 body.modal-open{overflow:hidden!important}
 .krip-particle{pointer-events:none!important;z-index:0!important}
 header,main,footer{position:relative;z-index:1}
+
+.discord-mock{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#313338!important;border:0!important;padding:16px!important;border-radius:12px!important;color:#dbdee1}
+.discord-mock .mockhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.discord-mock .avatar{background:#5865f2;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800}
+.discord-mock .mocktitle{font-weight:700;color:#f2f3f5}.discord-mock .mocksub{font-size:12px;color:#949ba4}
+.bot-tag{font-size:10px;background:#5865f2;color:#fff;padding:2px 4px;border-radius:3px;margin-left:4px}
+.discord-mock .embed{background:#2b2d31;border-left:4px solid #5865f2;padding:14px;border-radius:4px}
+.discord-mock .embed h4{color:#f2f3f5}.discord-mock .embed p{color:#b5bac1}
+.discord-field{background:#232428;border-radius:7px;padding:12px;margin:12px 0;color:#dbdee1}
+.discord-top{padding-left:22px;margin:8px 0}.discord-top li{padding:5px 0}.discord-top span{float:right;color:#b5bac1}
+.mine-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}.mine-cell{border:0;border-radius:5px;background:#5865f2;color:white;padding:10px 0;cursor:pointer;font-weight:700}.mine-cell:hover{background:#4752c4}
+.profile-mock{display:flex;gap:12px;align-items:center}.shop-mock>div{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #ffffff12}.shop-mock small{color:#f0b232}
+.discord-mock .mockbuttons button,.discord-mock .demo-action{background:#4e5058;color:#f2f3f5;border:0;border-radius:4px;padding:9px 13px;cursor:pointer}.discord-mock .mockbuttons button:hover{background:#6d6f78}
+@media(max-width:600px){.mine-cell{padding:7px 0}.discord-mock{padding:10px!important}}
 </style>
 <style>
 /* KRIP portrait: steady image, no wobble/float */
@@ -80,8 +94,22 @@ body.light-mode .card{background:linear-gradient(145deg,#fff,#f0edf8);color:var(
 body.light-mode .demo-result,body.light-mode .leader-row{background:#f0edf8;color:#211832}
 body.light-mode header{background:#ffffffdd}
 @media(max-width:650px){.theme-widget{top:auto;bottom:14px;right:12px;flex-direction:row}.theme-widget button{padding:8px 10px}}
+
+/* Letter hover: subtle individual character lift, only for short UI text */
+.letter-hover span.krip-letter{display:inline-block;transition:transform .16s ease,color .16s ease;text-shadow:none}
+.letter-hover:hover span.krip-letter{color:var(--pink)}
+.letter-hover span.krip-letter:hover{transform:translateY(-3px) rotate(-3deg);color:#a7f3d0;text-shadow:0 0 10px #8b5cf688}
+.theme-widget{gap:8px;max-width:min(360px,calc(100vw - 24px));flex-wrap:wrap}
+.particle-choice{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:12px}
+.particle-choice select{max-width:145px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px}
+.krip-particle{position:fixed;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#a78bfa;opacity:.5;pointer-events:none;z-index:0;contain:strict}
+@media(prefers-reduced-motion:reduce){.letter-hover span.krip-letter{transition:none}}
 </style></head>
-<body><aside class="theme-widget" aria-label="Переключение темы"><button id="darkTheme" type="button">🌙 Тёмная</button><button id="lightTheme" type="button">☀️ Светлая</button></aside>
+<body><aside class="theme-widget" aria-label="Переключение темы"><button id="darkTheme" type="button">🌙 Тёмная</button><button id="lightTheme" type="button">☀️ Светлая</button>
+<label class="particle-choice">✨ Частицы
+<select id="particleStyle" aria-label="Выбор эффекта частиц">
+<option value="follow">След за мышью</option><option value="spark">Искры</option><option value="snow">Снежинки</option><option value="bubbles">Пузырьки</option><option value="stars">Звёзды</option><option value="off">Без частиц</option>
+</select></label></aside>
 <div class="loader" id="loader"><div class="loadbox"><div class="loadlogo">KRIP</div><div>Загружаем игровой портал</div><div class="loadbar"><i></i></div><small style="color:#aaa">Экономика · Игры · Сообщество</small></div></div>
 <header><div class="wrap"><nav><a class="logo" href="#top">K<span>R</span>IP</a><div class="links"><a href="#features">Возможности</a><a href="#games">Игры</a><a href="#leaders">Рейтинги</a><a href="#panels">Панели</a><a href="#creator">Создатель</a></div><a class="btn red" href="#invite">＋ Добавить бота</a></nav></div></header>
 <main id="top"><section class="hero"><div class="wrap"><span class="tag">DISCORD BOT · ECONOMY · GAMES</span><h1>Твой сервер.<br><em>Твои правила.</em></h1><p>KRIP — игровой Discord-бот с виртуальной экономикой, казино, ежедневными наградами, рейтингами, активностью и инструментами для сообщества.</p><div class="actions"><a class="btn" href="#invite">＋ Добавить KRIP</a><a class="btn alt" href="#features">Изучить возможности ↓</a></div><div class="hero-mark"><img src="krip.png" alt="Зелёный маскот KRIP"></div></div></section>
@@ -113,7 +141,20 @@ const data=[
 {type:'panel',icon:'🎮',title:'Панель казино',desc:'Все игры, ставки и возврат в меню.',full:'Казино открывает список игр, без лишней кнопки комнат на главном экране. В игровых результатах предусмотрен возврат обратно в казино.',items:[['Все игры','Мины, кости, слоты, три сундука и мультиплеер.'],['Ставки','Единая система выбора суммы.'],['Навигация','Кнопки повторной игры и возврата.']]},
 {type:'panel',icon:'🧰',title:'Основные команды и функции',desc:'Справочник того, что умеет бот.',full:'Справочная панель должна перечислять не только команды, но и игровые разделы, бонусы, рейтинги, панели и модераторские возможности.',items:[['Игровые функции','Казино, мультиплеер, ставки, профиль и бонус.'],['Рейтинги','ЛидерИгр и ЛидерСМС.'],['Управление','Техработы и административные инструменты для пользователей с правами.']]}
 ];
-function mockHtml(d){const actions=d.type==='game'?['Начать игру','Сделать ход','Забрать выигрыш']:d.type==='leader'?['Показать ТОП','Мой результат','Обновить рейтинг']:d.type==='panel'?['Открыть меню','Выбрать пункт','Вернуться']:['Открыть раздел','Показать пример','Обновить данные'];return `<div class="modalmock"><div class="mockhead"><div class="avatar">K</div><div><div class="mocktitle">KRIP BOT</div><div class="mocksub">Интерактивная демонстрация</div></div></div><div class="embed"><h4>${d.icon} ${d.title}</h4><p>${d.mock||d.desc}</p><div class="mockbuttons">${actions.map((a,i)=>`<button class="demo-action" data-demo="${i}">${a}</button>`).join('')}</div><div class="demo-result" id="demoResult">Нажми кнопку — увидишь пример реакции именно этого раздела.</div><p style="font-size:12px">Это интерактивный демонстрационный макет сайта, не реальная команда Discord-боту.</p></div>`}
+function mockHtml(d){
+const actions=d.type==='game'?['Сделать ход','Забрать выигрыш','Играть ещё']:d.type==='leader'?['Показать ТОП','Мой результат','Обновить рейтинг']:d.title.includes('Бонус')?['Получить бонус','Проверить таймер','Мой баланс']:d.title.includes('Магазин')?['Открыть каталог','Купить предмет','Инвентарь']:d.title.includes('Профиль')?['Мой профиль','Статистика','Рейтинг']:d.title.includes('Модерация')?['Панель модерации','Проверить права','Техработы']:d.title.includes('Экономика')?['Баланс','Перевести монеты','Выбрать ставку']:d.title.includes('Активность')?['Показать ТОП','Моя активность','Обновить']:['Казино','Бонус','Основные функции'];
+const content=d.mock||d.desc;
+let fields='';
+if(d.type==='game'&&d.title==='Мины') fields='<div class="discord-field"><b>Поле 5×5</b><div class="mine-grid">'+Array.from({length:25},(_,i)=>`<button class="mine-cell" data-cell="${i}">■</button>`).join('')+'</div><p>Множитель <strong id="mockMultiplier">x1.00</strong> · Ставка <strong>250 KRIP</strong></p></div>';
+else if(d.type==='leader') fields='<div class="discord-field"><b>🏆 Таблица лидеров</b><ol class="discord-top"><li>🥇 KRIP_Master <span>12 450</span></li><li>🥈 ShadowFox <span>9 820</span></li><li>🥉 Alba <span>7 500</span></li><li>4. Player_04 <span>6 210</span></li><li>5. Player_05 <span>5 900</span></li></ol></div>';
+else if(d.title.includes('Профиль')) fields='<div class="discord-field profile-mock"><div class="avatar">A</div><div><b>Alba</b><p>Баланс: 7 500 KRIP<br>Победы: 42 · Игры: 86<br>Место в рейтинге: #3</p></div></div>';
+else if(d.title.includes('Магазин')) fields='<div class="discord-field shop-mock"><div>🎁 VIP статус <small>2 500 KRIP</small></div><div>🍀 Удача x2 <small>1 200 KRIP</small></div><div>✨ Рамка профиля <small>800 KRIP</small></div></div>';
+else if(d.title.includes('Бонус')) fields='<div class="discord-field"><b>🎁 Ежедневный бонус</b><p>Награда сегодня: <strong>+500 KRIP</strong><br>Следующий бонус: через 23:59:59</p></div>';
+else if(d.title.includes('Экономика')) fields='<div class="discord-field"><b>💰 Баланс пользователя</b><p>Alba · <strong>7 500 KRIP</strong><br>Ставки: 100 / 250 / 500 / своя сумма</p></div>';
+else if(d.title.includes('Модерация')) fields='<div class="discord-field"><b>🛡️ Панель управления</b><p>Проверка прав: Администратор<br>Инструменты: Участники · Техработы · Логи</p></div>';
+else if(d.type==='panel') fields='<div class="discord-field"><b>Выберите раздел</b><div class="mockbuttons"><button class="demo-action" data-demo="0">🎮 Казино</button><button class="demo-action" data-demo="1">🎁 Бонус</button><button class="demo-action" data-demo="2">📋 Основные</button></div></div>';
+return `<div class="modalmock discord-mock"><div class="mockhead"><div class="avatar">K</div><div><div class="mocktitle">KRIP BOT <span class="bot-tag">БОТ</span></div><div class="mocksub">Пример сообщения в Discord · #бот-команды</div></div></div><div class="embed"><h4>${d.icon} ${d.title}</h4><p>${content.replace(/\n/g,'<br>')}</p>${fields}<div class="mockbuttons">${actions.map((a,i)=>`<button class="demo-action" data-demo="${i}">${a}</button>`).join('')}</div><div class="demo-result" id="demoResult">Нажми Discord-кнопку ниже, чтобы посмотреть пример реакции.</div><p style="font-size:12px">Визуальная интерактивная демонстрация. Реальные действия выполняются в Discord-боте.</p></div></div>`;
+}
 function cardHtml(d,i){return `<button class="card" data-open="${i}"><div class="ico">${d.icon}</div><h3>${d.title}</h3><p>${d.desc}</p><span class="openhint">Подробнее ↗</span></button>`}
 function render(id,arr){document.getElementById(id).innerHTML=arr.map(d=>cardHtml(d,data.indexOf(d))).join('')}
 render('featureGrid',data.filter(x=>x.type==='feature'));render('gameGrid',data.filter(x=>x.type==='game'));render('leaderGrid',data.filter(x=>x.type==='leader'));render('panelGrid',data.filter(x=>x.type==='panel'));
@@ -131,8 +172,16 @@ document.addEventListener('click',e=>{
     '1':`🎮 ${d.title}: действие выполнено в демо. Результат обновлён на экране.`,
     '2':`↩️ ${d.title}: показан следующий экран/возврат в меню.`
   };
-  r.textContent=responses[demo.dataset.demo]||`✨ Демонстрация действия «${demo.textContent.trim()}» для раздела ${d.title}.`;
+  if(d.type==='game'){r.textContent=demo.dataset.demo==='1'?`💰 Выигрыш зафиксирован! Демонстрационный баланс +${Math.floor(250*Math.random())} KRIP. Кнопки повторной игры и возврата доступны.`:demo.dataset.demo==='2'?`🔄 Новый раунд ${d.title} готов. Ставка 250 KRIP выбрана.`:`🎮 ${d.title}: раунд запущен. Игровое поле и результат показаны в Discord-макете.`;}
+  else if(d.type==='leader'){r.textContent=demo.dataset.demo==='1'?'👤 Твой демо-результат: Alba · место #3 · 7 500 KRIP.':'🏆 ТОП обновлён! Показан список участников и их показатели.';}
+  else if(d.title.includes('Бонус')){r.textContent=demo.dataset.demo==='0'?'🎁 Бонус получен в демо: +500 KRIP.':'⏱️ Следующий бонус доступен через 23:59:59 (пример).';}
+  else if(d.title.includes('Магазин')){r.textContent=demo.dataset.demo==='1'?'🛍️ Покупка в демо подтверждена. Предмет добавлен в инвентарь.':'🛍️ Открыт каталог виртуальных предметов KRIP.';}
+  else if(d.title.includes('Профиль')){r.textContent='👤 Профиль Alba открыт: баланс, статистика и позиция в рейтинге показаны в Discord-макете.';}
+  else if(d.title.includes('Экономика')){r.textContent=demo.dataset.demo==='1'?'💸 Демо-перевод выполнен: 100 KRIP отправлено участнику.':'💰 Баланс и варианты ставок отображены в макете.';}
+  else if(d.title.includes('Модерация')){r.textContent='🛡️ Доступ проверен. Панель показывает инструменты, доступные администратору в демо.';}
+  else{r.textContent=responses[demo.dataset.demo]||`✨ Демо-действие «${demo.textContent.trim()}» в разделе ${d.title} показано.`;}
 });
+document.addEventListener('click',e=>{const cell=e.target.closest('.mine-cell');if(!cell)return;if(cell.textContent!=='■')return;const safe=Math.random()>.18;cell.textContent=safe?'💎':'💣';cell.style.background=safe?'#248046':'#b42335';const mult=document.getElementById('mockMultiplier');if(mult&&safe){const n=(parseFloat(mult.textContent.replace('x',''))*1.22).toFixed(2);mult.textContent='x'+n;}if(!safe){const r=document.getElementById('demoResult');if(r)r.textContent='💥 Попалась мина! Раунд завершён. Это демонстрационный результат.';}else{const r=document.getElementById('demoResult');if(r)r.textContent='💎 Безопасная клетка! Множитель увеличен. Можно продолжить или забрать выигрыш.';}});
 function close(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.body.style.overflow='';currentModalData=null;}document.getElementById('closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const WISH_API_URL=''; // Вставь URL развёрнутого KRIP wish-server сюда (см. README)
 document.getElementById('wishForm').addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('wishName').value.trim()||'не указан';const message=document.getElementById('wishText').value.trim();const notice=document.getElementById('wishNotice');if(!message){notice.textContent='Напиши пожелание перед отправкой.';return;}if(!WISH_API_URL){notice.textContent='Сервер отправки ещё не подключён. Пожелание не отправлено в Discord — настрой API URL по инструкции README.';return;}const btn=e.submitter;btn.disabled=true;notice.textContent='Отправляем пожелание в Discord…';try{const response=await fetch(WISH_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sender:name,wish:message})});const result=await response.json();if(!response.ok||result.ok!==true)throw new Error(result.error||('HTTP '+response.status));const scene=document.getElementById('wishScene');scene.classList.add('active');scene.classList.remove('animate');void scene.offsetWidth;scene.classList.add('animate');setTimeout(()=>{scene.classList.remove('active','animate');notice.textContent='✨ Ваше пожелание отправлено создателю KRIP в Discord!';document.getElementById('wishText').value='';},4400);}catch(err){notice.textContent='Не удалось доставить пожелание. Проверь URL сервера и попробуй снова.';}finally{btn.disabled=false;}});
@@ -142,17 +191,34 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
 </script>
 <script>
-(()=>{const body=document.body;document.getElementById('darkTheme').addEventListener('click',()=>body.classList.remove('light-mode'));document.getElementById('lightTheme').addEventListener('click',()=>body.classList.add('light-mode'));
-const dots=[];for(let i=0;i<24;i++){const d=document.createElement('i');d.className='krip-particle';document.body.appendChild(d);dots.push({el:d,x:Math.random()*innerWidth,y:Math.random()*innerHeight,phase:Math.random()*Math.PI*2});}
-let mx=innerWidth/2,my=innerHeight/2;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
-addEventListener('resize',()=>{dots.forEach(d=>{d.x=Math.random()*innerWidth;d.y=Math.random()*innerHeight;});},{passive:true});
-let last=0;
-function frame(now){
-  if(now-last>32){last=now;dots.forEach((d,i)=>{const tx=mx+Math.sin(now*.00045+d.phase)*75;const ty=my+Math.cos(now*.0005+d.phase)*55;d.x+=(tx-d.x)*.035;d.y+=(ty-d.y)*.035;d.el.style.transform=`translate3d(${d.x}px,${d.y}px,0)`;});}
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
+(()=> {
+ const body=document.body;
+ const dark=document.getElementById('darkTheme'), light=document.getElementById('lightTheme');
+ dark?.addEventListener('click',()=>body.classList.remove('light-mode'));
+ light?.addEventListener('click',()=>body.classList.add('light-mode'));
+ // Wrap text in short interactive labels only; avoids heavy DOM-wide character effects.
+ document.querySelectorAll('h1,h2,h3,.logo,nav a,button,.card-title,.section-title').forEach(el=>{
+   if(el.dataset.lettersDone)return; el.dataset.lettersDone='1'; el.classList.add('letter-hover');
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[];
+   while(walker.nextNode()) if(walker.currentNode.nodeValue.trim()) nodes.push(walker.currentNode);
+   nodes.forEach(node=>{const frag=document.createDocumentFragment(); for(const ch of node.nodeValue){if(ch===' '){frag.appendChild(document.createTextNode(' '));continue;}const s=document.createElement('span');s.className='krip-letter';s.textContent=ch;frag.appendChild(s);}node.parentNode.replaceChild(frag,node);});
+ });
+ const selector=document.getElementById('particleStyle');
+ const dots=[];const N=24;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
+ for(let i=0;i<N;i++){const el=document.createElement('i');el.className='krip-particle';body.appendChild(el);dots.push({el,x:Math.random()*innerWidth,y:Math.random()*innerHeight,p:Math.random()*6.28,v:Math.random()*1.3});}
+ function paint(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced||style==='off'){dots.forEach(d=>d.el.style.display='none');return;} dots.forEach((d,i)=>{d.el.style.display='block';let x,y;
+  if(style==='follow'){x=mx+Math.sin(d.p)*((i%7)*7+15);y=my+Math.cos(d.p)*((i%6)*6+12);d.p+=.025;}
+  else {d.x+=Math.sin(d.p)*d.v;d.y-=d.v;d.p+=.02;if(d.y<-10){d.y=innerHeight+10;d.x=Math.random()*innerWidth;}if(d.x<0||d.x>innerWidth)d.x=Math.random()*innerWidth;x=d.x;y=d.y;}
+  d.el.style.transform=`translate3d(${x}px,${y}px,0)`;d.el.style.opacity=style==='snow'?'.65':'.4';
+  d.el.style.background=style==='snow'?'#e0f2fe':style==='bubbles'?'#67e8f9':style==='stars'?'#fde68a':style==='spark'?'#fb7185':'#a78bfa';
+  d.el.style.width=d.el.style.height=style==='bubbles'?'8px':style==='snow'?'6px':'4px';d.el.style.borderRadius=style==='snow'?'2px':'50%';
+ });}
+ function tick(){paint();raf=0;}
+ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(style==='follow'&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
+ selector?.addEventListener('change',()=>{style=selector.value;paint();});
+ // Background motion is throttled to ~20fps and pauses in hidden tabs.
+ let last=0;function loop(t){if(document.hidden)return;if(t-last>50){paint();last=t;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+ addEventListener('resize',()=>{mx=innerWidth/2;my=innerHeight/2;},{passive:true});
 })();
 </script></body>
 </html>
