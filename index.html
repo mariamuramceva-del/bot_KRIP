@@ -363,7 +363,7 @@ function cardHtml(d,i){return `<button class="card" data-open="${i}"><div class=
 function render(id,arr){document.getElementById(id).innerHTML=arr.map(d=>cardHtml(d,data.indexOf(d))).join('')}
 render('featureGrid',data.filter(x=>x.type==='feature'));render('gameGrid',data.filter(x=>x.type==='game'));render('leaderGrid',data.filter(x=>x.type==='leader'));render('panelGrid',data.filter(x=>x.type==='panel'));
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');render('gameGrid',data.filter(x=>x.type==='game'&&(b.dataset.filter==='all'||x.cat===b.dataset.filter)))});
-const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').innerHTML=iconHtml(d.icon)+' '+d.title;document.getElementById('modalContent').innerHTML=`<div class="detail-layout"><aside class="detail-sidebar"><div class="detail-brand"><div class="bot-avatar"><img src="krip.png" alt="KRIP"></div><div><b>KRIP BOT</b><small>Интерактивная демонстрация</small></div></div><p class="detail-summary">${d.full}</p><h3>Возможности раздела</h3><div class="detail-list">${d.items.map((x,i)=>`<div class="detail"><b><span>${String(i+1).padStart(2,'0')}</span> ${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></aside><div class="detail-main"><div class="demo-heading"><div><small>ПРЕДПРОСМОТР DISCORD</small><h3>Попробуй функции</h3></div><span class="demo-live">● ДЕМО-РЕЖИМ</span></div>${mockHtml(d)}</div></div>`;modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
+const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').innerHTML=iconHtml(d.icon)+' '+d.title;document.getElementById('modalContent').innerHTML=`<div class="detail-layout"><aside class="detail-sidebar"><div class="detail-brand"><div class="bot-avatar"><img src="krip.png" alt="KRIP"></div><div><b>KRIP BOT</b><small>Интерактивная демонстрация</small></div></div><p class="detail-summary">${d.full}</p><h3>Возможности раздела</h3><div class="detail-list">${d.items.map((x,i)=>`<div class="detail"><b><span>${String(i+1).padStart(2,'0')}</span> ${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></aside><div class="detail-main"><div class="demo-heading"><div><small>ПРЕДПРОСМОТР DISCORD</small><h3>Попробуй функции</h3></div><span class="demo-live">● ДЕМО-РЕЖИМ</span></div>${mockHtml(d)}</div></div>`;modal.classList.remove('closing');modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
 document.addEventListener('click',e=>{
   const card=e.target.closest('[data-open]');
   if(card){const idx=Number(card.dataset.open);if(Number.isInteger(idx)&&data[idx])openModal(data[idx]);return;}
@@ -391,7 +391,7 @@ document.addEventListener('click',e=>{
   r.textContent=`✨ Демо «${title}»: ${demo.textContent.trim()} — показан соответствующий экран и тестовый результат.`;
 });
 document.addEventListener('click',e=>{const cell=e.target.closest('.mine-cell');if(!cell)return;if(cell.textContent!=='■')return;const safe=Math.random()>.18;cell.textContent=safe?'💎':'💣';cell.style.background=safe?'#248046':'#b42335';const mult=document.getElementById('mockMultiplier');if(mult&&safe){const n=(parseFloat(mult.textContent.replace('x',''))*1.22).toFixed(2);mult.textContent='x'+n;}if(!safe){const r=document.getElementById('demoResult');if(r)r.textContent='💥 Попалась мина! Раунд завершён. Это демонстрационный результат.';}else{const r=document.getElementById('demoResult');if(r)r.textContent='💎 Безопасная клетка! Множитель увеличен. Можно продолжить или забрать выигрыш.';}});
-function close(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.body.style.overflow='';currentModalData=null;}document.getElementById('closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let modalCloseTimer=null;function close(){if(!modal.classList.contains('show')||modal.classList.contains('closing'))return;modal.classList.add('closing');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.body.style.overflow='';currentModalData=null;clearTimeout(modalCloseTimer);modalCloseTimer=setTimeout(()=>{modal.classList.remove('show','closing')},280);}document.getElementById('closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const WISH_API_URL=''; // Вставь URL развёрнутого KRIP wish-server сюда (см. README)
 document.getElementById('wishForm').addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('wishName').value.trim()||'не указан';const message=document.getElementById('wishText').value.trim();const notice=document.getElementById('wishNotice');if(!message){notice.textContent='Напиши пожелание перед отправкой.';return;}if(!WISH_API_URL){notice.textContent='Сервер отправки ещё не подключён. Пожелание не отправлено в Discord — настрой API URL по инструкции README.';return;}const btn=e.submitter;btn.disabled=true;notice.textContent='Отправляем пожелание в Discord…';try{const response=await fetch(WISH_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sender:name,wish:message})});const result=await response.json();if(!response.ok||result.ok!==true)throw new Error(result.error||('HTTP '+response.status));notice.textContent='✨ Ваше пожелание отправлено создателю KRIP в Discord!';document.getElementById('wishText').value='';}catch(err){notice.textContent='Не удалось доставить пожелание. Проверь URL сервера и попробуй снова.';}finally{btn.disabled=false;}});
 // Hide the intro loader after the page initializes (with a fail-safe timeout).
@@ -593,7 +593,20 @@ button,select,input,textarea{font:inherit}
 
 })();</script>
 <script src="krip-widget.js" defer></script>
-</body>
+
+<style id="krip-elegant-modal-motion">
+/* Elegant entrance and exit for every feature demo window */
+.modal.show{animation:kripOverlayIn .28s ease both!important}
+.modal.show .modalbox{transform-origin:50% 42%;animation:kripDialogIn .42s cubic-bezier(.2,.85,.25,1.12) both!important}
+.modal.closing{display:grid!important;animation:kripOverlayOut .26s ease both!important;pointer-events:none!important}
+.modal.closing .modalbox{animation:kripDialogOut .26s cubic-bezier(.4,0,.8,.25) both!important}
+@keyframes kripOverlayIn{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(12px)}}
+@keyframes kripDialogIn{0%{opacity:0;transform:translateY(28px) scale(.94);filter:blur(7px)}65%{opacity:1;transform:translateY(-3px) scale(1.008);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes kripOverlayOut{to{opacity:0}}
+@keyframes kripDialogOut{to{opacity:0;transform:translateY(16px) scale(.97);filter:blur(5px)}}
+@media(prefers-reduced-motion:reduce){.modal.show,.modal.show .modalbox,.modal.closing,.modal.closing .modalbox{animation:none!important}}
+</style>
+\n</body>
 
 
 
