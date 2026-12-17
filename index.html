@@ -93,6 +93,28 @@ header,main,footer{position:relative;z-index:1}
   .theme-widget .particle-choice{font-size:9px;padding:3px 4px}
   .theme-widget .particle-choice select{width:88px;max-width:88px;font-size:9px}
 }
+
+/* Interactive KRIP topic hub */
+.topic-hub{padding:26px 0 34px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#151021aa,#09071000)}
+.topic-hub .topic-shell{border:1px solid #a78bfa38;background:linear-gradient(135deg,#171126ee,#0e0b17ee);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005}
+.topic-hub-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.topic-hub-head h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}
+.topic-hub-head p{margin:0;color:var(--muted);font-size:14px}
+.topic-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.topic-tab{border:1px solid #ffffff20;background:#ffffff08;color:var(--text);padding:10px 15px;border-radius:999px;font-weight:750;cursor:pointer;transition:.18s}
+.topic-tab:hover,.topic-tab.active{background:#8b5cf62b;border-color:#a78bfa99;transform:translateY(-1px)}
+.topic-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.topic-entry{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:76px;padding:14px;border:1px solid #ffffff16;border-radius:15px;background:#ffffff08;color:var(--text);cursor:pointer;transition:.18s}
+.topic-entry:hover{border-color:#a78bfa88;background:#8b5cf620;transform:translateY(-2px)}
+.topic-entry .topic-emoji{font-size:25px}.topic-entry strong{display:block;font-size:14px}.topic-entry small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.topic-entry .topic-arrow{margin-left:auto;color:#b9a2ff}
+.topic-note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#f59e0b12;border:1px solid #f59e0b35;color:#f5d69a;font-size:13px;line-height:1.55}
+.topic-entry.planned{border-style:dashed;opacity:.88}
+.support-strip{margin-top:24px;padding:24px;border:1px solid #8b5cf644;border-radius:20px;background:linear-gradient(120deg,#211333,#11101c);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.support-strip p{margin:6px 0 0;color:var(--muted)}
+@media(max-width:760px){.topic-hub .topic-shell{padding:16px}.topic-results{grid-template-columns:1fr 1fr}.topic-hub-head{display:block}.support-strip{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.topic-results{grid-template-columns:1fr}.topic-tabs{gap:7px}.topic-tab{padding:9px 12px;font-size:13px}}
+
 </style>
 <style>
 /* KRIP portrait: steady image, no wobble/float */
@@ -295,6 +317,22 @@ body.light-mode footer{color:#625a73!important;border-color:#24163a20!important}
 })();
 </script>
 <header><div class="wrap"><nav><a class="logo" href="#top">K<span>R</span>IP</a><div class="links"><a href="#features">Возможности</a><a href="#games">Игры</a><a href="#leaders">Рейтинги</a><a href="#panels">Панели</a><a href="#creator">Создатель</a></div><a class="btn green" href="https://github.com/tenstepsbeforedecay/Slipgate/releases/download/1.9.1/Slipgate_x64.exe" target="_blank" rel="noopener noreferrer" title="Скачать оригинальный файл Slipgate 1.9.1">↓ Скачать Kripzapret</a><a class="btn red" href="#invite">＋ Добавить бота</a></nav></div></header>
+
+<section class="topic-hub" id="topicHub" aria-label="Каталог разделов KRIP">
+ <div class="wrap"><div class="topic-shell">
+  <div class="topic-hub-head"><div><span class="tag">ИНТЕРАКТИВНЫЙ КАТАЛОГ</span><h2>Изучи KRIP до добавления бота</h2><p>Выбери тему — откроются панели, функции и игровые режимы.</p></div></div>
+  <div class="topic-tabs" role="tablist" aria-label="Темы KRIP">
+   <button class="topic-tab active" type="button" data-topic="basic" aria-selected="true">📋 Основные</button>
+   <button class="topic-tab" type="button" data-topic="casino" aria-selected="false">🎰 Казино</button>
+   <button class="topic-tab" type="button" data-topic="economy" aria-selected="false">💰 Экономика</button>
+   <button class="topic-tab" type="button" data-topic="ratings" aria-selected="false">🏆 Рейтинги</button>
+   <button class="topic-tab" type="button" data-topic="management" aria-selected="false">🛡️ Управление</button>
+   <button class="topic-tab" type="button" data-topic="future" aria-selected="false">✨ В планах</button>
+  </div>
+  <div class="topic-results" id="topicResults" aria-live="polite"></div>
+  <p class="topic-note"><b>О командах:</b> здесь показаны разделы и демонстрации сайта. Точный список slash-команд и их аргументы нужно сверить с командами самого бота — в репозитории сайта исходного кода бота нет. Мы не будем выдавать выдуманные команды за рабочие.</p>
+ </div></div>
+</section>
 <main id="top"><section class="hero"><div class="wrap"><span class="tag">DISCORD BOT · ECONOMY · GAMES</span><h1>Твой сервер.<br><em>Твои правила.</em></h1><p>KRIP — игровой Discord-бот с виртуальной экономикой, казино, ежедневными наградами, рейтингами, активностью и инструментами для сообщества.</p><div class="actions"><a class="btn" href="#invite">＋ Добавить KRIP</a><a class="btn alt" href="#features">Изучить возможности ↓</a></div><p class="download-note">Kripzapret — сборка Slipgate 1.9.1. <a href="https://github.com/tenstepsbeforedecay/Slipgate" target="_blank" rel="noopener noreferrer">Исходный код</a> · <a href="https://github.com/tenstepsbeforedecay/Slipgate/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Лицензия GPL-3.0</a>. Файл загружается с GitHub.</p><div class="hero-mark"><img src="krip.png" alt="Зелёный маскот KRIP" width="150" height="150" decoding="async" fetchpriority="high"></div></div></section>
 <section id="features"><div class="wrap"><div class="head"><h2>Возможности KRIP</h2><p>Нажми на любую карточку — откроется подробное описание и пример того, как это выглядит в Discord.</p></div><div class="grid" id="featureGrid"><article class="card"><div class="ico">🪙</div><h3>Виртуальная экономика</h3><p>Баланс, монеты, переводы и игровые ставки.</p></article><article class="card"><div class="ico">🎁</div><h3>Ежедневный бонус</h3><p>Награды и таймер следующего получения.</p></article><article class="card"><div class="ico">🛍️</div><h3>Магазин и предметы</h3><p>Витрина виртуальных покупок и наград.</p></article><article class="card"><div class="ico">🏆</div><h3>Рейтинги</h3><p>Таблицы лидеров и активность участников.</p></article></div></div></section>
 <section id="games"><div class="wrap"><div class="head"><h2>Игровой зал</h2><p>Ставки, азарт и игровые панели — выбирай режим и изучай механику.</p></div><div class="filters"><button class="filter active" data-filter="all">Все игры</button><button class="filter" data-filter="casino">Казино</button><button class="filter" data-filter="multiplayer">Мультиплеер</button></div><div class="grid" id="gameGrid"><article class="card"><div class="ico">💣</div><h3>Мины</h3><p>Открывай клетки и повышай множитель.</p></article><article class="card"><div class="ico">🎲</div><h3>Кости</h3><p>Бросай кубики и проверь удачу.</p></article><article class="card"><div class="ico">🎰</div><h3>Слоты</h3><p>Крути барабаны и ищи комбинации.</p></article><article class="card"><div class="ico">🧰</div><h3>Три сундука</h3><p>Угадай, в каком сундуке спрятан приз.</p></article></div></div></section>
@@ -302,6 +340,8 @@ body.light-mode footer{color:#625a73!important;border-color:#24163a20!important}
 <section id="panels"><div class="wrap"><div class="head"><h2>Интерактивные панели</h2><p>Примеры меню, игровых экранов и сообщений бота.</p></div><div class="grid" id="panelGrid"><article class="card"><div class="ico">📋</div><h3>Главная панель</h3><p>Навигация по основным разделам KRIP.</p></article><article class="card"><div class="ico">🎮</div><h3>Панель казино</h3><p>Игры, ставки и возврат в меню.</p></article></div></div></section>
 <section id="invite"><div class="wrap"><div class="cta"><span class="tag">KRIP НА ТВОЁМ СЕРВЕРЕ</span><h2>Добавь KRIP и оживи свой Discord</h2><p>Экономика, игровые активности и удобные меню в одном боте.</p><a class="btn red" target="_blank" rel="noopener" href="https://discord.com/oauth2/authorize?client_id=1582105384640843979&scope=bot%20applications.commands&permissions=8">Пригласить бота ↗</a></div></div></section>
 <section id="creator"><div class="wrap"><div class="head"><h2>Создатель и пожелания</h2><p>Предложи новую игру, функцию или улучшение. Идеи помогают развивать KRIP.</p></div><div class="twocol"><div class="feature"><h3>💜 Связь с создателем</h3><p>Есть вопрос, идея или нужна помощь? Открой профиль создателя в Discord.</p><div style="margin-top:18px"><a class="btn alt" target="_blank" rel="noopener" href="https://discord.com/users/516295918396375052">Discord-профиль ↗</a></div></div><div class="feature"><h3>💡 Предложить идею</h3><p>Оставь пожелание для будущих обновлений бота.</p><form class="wish" id="wishForm"><input id="wishName" placeholder="Твоё имя или Discord-ник (необязательно)"><textarea id="wishText" required placeholder="Какую функцию или игру ты хотел бы видеть в KRIP?"></textarea><button class="btn" type="submit">Отправить пожелание ✨</button><div class="notice" id="wishNotice">Форма подготовит текст для отправки — сайт не подключён к базе пожеланий.</div></form></div></div></div></section>
+
+<section id="support"><div class="wrap"><div class="support-strip"><div><span class="tag">НУЖНА ПОМОЩЬ?</span><h2 style="margin:10px 0 0">Поддержка KRIP</h2><p>Вопросы по боту, предложения и помощь с настройкой — напиши создателю в Discord.</p></div><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://discord.com/users/516295918396375052">Открыть поддержку ↗</a></div></div></section>
 </main><footer><div class="wrap foot"><span>© KRIP Discord Bot · Игровой портал</span><span>С любовью, ваш создатель ❤️</span></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">KRIP</h2><button class="close" id="closeModal" aria-label="Закрыть">×</button></div><div class="modalcontent" id="modalContent"></div></div></div>
 <script>
@@ -392,6 +432,45 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{const cell=e.target.closest('.mine-cell');if(!cell)return;if(cell.textContent!=='■')return;const safe=Math.random()>.18;cell.textContent=safe?'💎':'💣';cell.style.background=safe?'#248046':'#b42335';const mult=document.getElementById('mockMultiplier');if(mult&&safe){const n=(parseFloat(mult.textContent.replace('x',''))*1.22).toFixed(2);mult.textContent='x'+n;}if(!safe){const r=document.getElementById('demoResult');if(r)r.textContent='💥 Попалась мина! Раунд завершён. Это демонстрационный результат.';}else{const r=document.getElementById('demoResult');if(r)r.textContent='💎 Безопасная клетка! Множитель увеличен. Можно продолжить или забрать выигрыш.';}});
 function close(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.body.style.overflow='';currentModalData=null;}document.getElementById('closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* Topic directory: cards open the same interactive Discord-style demos as the main catalog. */
+(()=>{
+ const catalog={
+  basic:{items:["Главная панель","Основные команды и функции","Виртуальная экономика","Ежедневный бонус","Магазин и предметы","Профиль игрока","Панель казино"]},
+  casino:{items:["Панель казино","Мины","Кости","Слоты","Три сундука","Мультиплеер","Общая система ставок"]},
+  economy:{items:["Виртуальная экономика","Ежедневный бонус","Магазин и предметы","Профиль игрока"]},
+  ratings:{items:["ЛидерИгр","ЛидерСМС"]},
+  management:{items:["Модерация и управление","Активность чата"]},
+  future:{planned:[
+   ["🗓️","Ежедневные задания","Планируемый раздел — появится после реализации в боте."],
+   ["🏅","Достижения и награды","Идея для будущего обновления."],
+   ["📜","История операций","Идея для будущего обновления."],
+   ["🧩","Новые игровые режимы","Будущие режимы будут добавляться сюда по мере выхода."]
+  ]}
+ };
+ const results=document.getElementById("topicResults");
+ const tabs=[...document.querySelectorAll("[data-topic]")];
+ function showTopic(key){
+  const cfg=catalog[key];if(!cfg||!results)return;
+  tabs.forEach(t=>{const active=t.dataset.topic===key;t.classList.toggle("active",active);t.setAttribute("aria-selected",String(active));});
+  if(cfg.planned){
+   results.innerHTML=cfg.planned.map(x=>'<div class="topic-entry planned"><span class="topic-emoji">'+x[0]+'</span><span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></span><span class="topic-arrow">В планах</span></div>').join("");
+   return;
+  }
+  results.innerHTML=cfg.items.map(name=>{
+   const index=data.findIndex(x=>x.title===name);
+   const item=index>=0?data[index]:null;
+   return item?'<button type="button" class="topic-entry" data-topic-open="'+index+'"><span class="topic-emoji">'+item.icon+'</span><span><strong>'+item.title+'</strong><small>'+item.desc+'</small></span><span class="topic-arrow">↗</span></button>':'';
+  }).join("");
+ }
+ tabs.forEach(t=>t.addEventListener("click",()=>showTopic(t.dataset.topic)));
+ results?.addEventListener("click",e=>{
+  const card=e.target.closest("[data-topic-open]");if(!card)return;
+  const item=data[Number(card.dataset.topicOpen)];if(item&&typeof openModal==="function")openModal(item);
+ });
+ showTopic("basic");
+})();
+
 const WISH_API_URL=''; // Вставь URL развёрнутого KRIP wish-server сюда (см. README)
 document.getElementById('wishForm').addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('wishName').value.trim()||'не указан';const message=document.getElementById('wishText').value.trim();const notice=document.getElementById('wishNotice');if(!message){notice.textContent='Напиши пожелание перед отправкой.';return;}if(!WISH_API_URL){notice.textContent='Сервер отправки ещё не подключён. Пожелание не отправлено в Discord — настрой API URL по инструкции README.';return;}const btn=e.submitter;btn.disabled=true;notice.textContent='Отправляем пожелание в Discord…';try{const response=await fetch(WISH_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sender:name,wish:message})});const result=await response.json();if(!response.ok||result.ok!==true)throw new Error(result.error||('HTTP '+response.status));notice.textContent='✨ Ваше пожелание отправлено создателю KRIP в Discord!';document.getElementById('wishText').value='';}catch(err){notice.textContent='Не удалось доставить пожелание. Проверь URL сервера и попробуй снова.';}finally{btn.disabled=false;}});
 // Hide the intro loader after the page initializes (with a fail-safe timeout).
