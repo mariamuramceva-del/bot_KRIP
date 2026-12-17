@@ -419,9 +419,9 @@ header,main,footer,.hero,.section,.grid,.card,.theme-widget{position:relative;z-
  const left=document.createElement('div'),right=document.createElement('div');
  left.className='krip-sakura-tree left';right.className='krip-sakura-tree right';
  left.innerHTML=treeSvg(false);right.innerHTML=treeSvg(true);layer.append(left,right);
- const rand=(a,b)=>a+Math.random()*(b-a),count=210;
+ const rand=(a,b)=>a+Math.random()*(b-a),count=210,petals=[];
  for(let i=0;i<count;i++){
-   const el=document.createElement('i');el.className='krip-sakura-petal';layer.appendChild(el);
+   const el=document.createElement('i');el.className='krip-sakura-petal';layer.appendChild(el);petals.push(el);
    const sway=rand(-8,8),duration=rand(16,29);
    el.style.setProperty('--x',rand(0,100).toFixed(2)+'vw');
    el.style.setProperty('--size',rand(7,15).toFixed(1)+'px');
@@ -432,6 +432,36 @@ header,main,footer,.hero,.section,.grid,.card,.theme-widget{position:relative;z-
    el.style.setProperty('--sway',sway.toFixed(2)+'vw');
    el.style.setProperty('--sway-mid',(-sway*.65).toFixed(2)+'vw');
  }
+ // Petals gently scatter away from the pointer, then drift back into the breeze.
+ let pointerX=-10000,pointerY=-10000,burstFrame=0;
+ function burstPetals(){
+   burstFrame=0;
+   if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   for(const petal of petals){
+     if(petal.offsetParent===null)continue;
+     const rect=petal.getBoundingClientRect();
+     const dx=rect.left+rect.width/2-pointerX,dy=rect.top+rect.height/2-pointerY;
+     const distance=Math.hypot(dx,dy);
+     if(distance<132){
+       const strength=(1-distance/132)*48+8,angle=Math.atan2(dy,dx);
+       petal.style.translate=(Math.cos(angle)*strength).toFixed(1)+'px '+(Math.sin(angle)*strength).toFixed(1)+'px';
+     }else{
+       petal.style.translate='0 0';
+     }
+   }
+ }
+ addEventListener('pointermove',event=>{
+   if(event.pointerType==='touch')return;
+   pointerX=event.clientX;pointerY=event.clientY;
+   if(!burstFrame)burstFrame=requestAnimationFrame(burstPetals);
+ },{passive:true});
+ addEventListener('pointerleave',()=>{
+   pointerX=pointerY=-10000;
+   if(!burstFrame)burstFrame=requestAnimationFrame(burstPetals);
+ },{passive:true});
+ addEventListener('visibilitychange',()=>{
+   if(document.hidden){if(burstFrame)cancelAnimationFrame(burstFrame);burstFrame=0;}
+ },{passive:true});
 })();</script>
 
 </body>
@@ -445,7 +475,7 @@ body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important}
 .krip-sakura-tree{position:absolute;bottom:-4vh;width:clamp(105px,17vw,220px);height:min(78vh,650px);opacity:.28;filter:drop-shadow(0 0 12px #f4a6ce44);pointer-events:none}
 .krip-sakura-tree.left{left:-3vw}.krip-sakura-tree.right{right:-3vw;transform:scaleX(-1)}
 .krip-sakura-tree svg{width:100%;height:100%;overflow:visible}
-.krip-sakura-petal{position:absolute;left:var(--x);top:-35px;width:var(--size);height:calc(var(--size)*.72);display:block;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#ffe0ec,#ef8db8 68%,#d9689a);opacity:var(--alpha);pointer-events:none!important;contain:paint;animation:kripSakuraFall var(--duration) var(--delay) linear infinite}
+.krip-sakura-petal{position:absolute;left:var(--x);top:-35px;width:var(--size);height:calc(var(--size)*.72);display:block;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#ffe0ec,#ef8db8 68%,#d9689a);opacity:var(--alpha);pointer-events:none!important;contain:paint;animation:kripSakuraFall var(--duration) var(--delay) linear infinite}.krip-sakura-petal{transition:translate .48s cubic-bezier(.2,.8,.2,1)}
 .krip-particle{pointer-events:none!important;z-index:0!important;will-change:transform}
 header,main,footer{position:relative;z-index:1}
 @media(max-width:700px){.krip-sakura-tree{width:105px;height:52vh;opacity:.2}.krip-sakura-tree.left{left:-34px}.krip-sakura-tree.right{right:-34px}.krip-sakura-petal:nth-child(n+113){display:none!important}}
