@@ -4,13 +4,15 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .krip-demo-widget{position:fixed;left:18px;top:18px;z-index:1050;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-family:inherit;color:#f7f3ff}
+    .krip-demo-widget{position:fixed;left:18px;top:82px;z-index:1050;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-family:inherit;color:#f7f3ff}
     .krip-demo-launch{order:1;display:flex;align-items:center;gap:10px;border:1px solid #b69aff88;border-radius:16px;padding:12px 16px;background:linear-gradient(120deg,#6d28d9,#be185d);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 12px 38px #0008;transition:.2s}
     .krip-demo-launch:hover{transform:translateY(-3px);filter:brightness(1.12)}
     .krip-demo-launch .pulse{width:9px;height:9px;border-radius:50%;background:#86efac;box-shadow:0 0 12px #86efac}
     .krip-demo-panel{display:none;order:2;width:min(380px,calc(100vw - 28px));max-height:min(76vh,690px);overflow:hidden;margin-top:0;margin-bottom:0;border:1px solid #a78bfa66;border-radius:20px;background:linear-gradient(145deg,#191329f5,#0b0914f7);box-shadow:0 24px 80px #000b;backdrop-filter:blur(18px)}
     .krip-demo-panel.open{display:flex;flex-direction:column;animation:kripWidgetIn .2s ease}
-    @keyframes kripWidgetIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+    @keyframes kripWidgetIn{from{opacity:0;transform:translateY(-14px) scale(.96);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+    .krip-demo-panel.closing{display:flex;animation:kripWidgetOut .18s ease forwards;pointer-events:none}
+    @keyframes kripWidgetOut{to{opacity:0;transform:translateY(-10px) scale(.97);filter:blur(4px)}}
     .krip-demo-head{padding:17px 18px 13px;border-bottom:1px solid #ffffff18;background:linear-gradient(110deg,#31185a,#211126)}
     .krip-demo-headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .krip-demo-brand{font-size:17px;font-weight:950;letter-spacing:1.5px}
@@ -31,7 +33,7 @@
     .krip-demo-copy small{display:block;margin-top:3px;color:#aaa3c1;font-size:10px;line-height:1.4}
     .krip-demo-arrow{color:#c4b5fd;font-size:18px}
     .krip-demo-foot{padding:10px 14px;border-top:1px solid #ffffff14;color:#9189a8;font-size:10px;line-height:1.5}
-    @media(max-width:600px){.krip-demo-widget{left:10px;top:10px}.krip-demo-launch{padding:11px 13px}.krip-demo-panel{max-height:70vh}}
+    @media(max-width:600px){.krip-demo-widget{left:10px;top:72px}.krip-demo-launch{padding:11px 13px}.krip-demo-panel{max-height:70vh}}
     @media(prefers-reduced-motion:reduce){.krip-demo-launch,.krip-demo-item{transition:none}.krip-demo-panel.open{animation:none}}
   `;
   document.head.appendChild(style);
@@ -70,6 +72,16 @@
   const cats = root.querySelector('#kripDemoCats');
   const list = root.querySelector('#kripDemoList');
   let activeGroup = 0;
+  let closeTimer = null;
+  function closePanel() {
+    if (!panel.classList.contains('open')) return;
+    panel.classList.remove('closing');
+    panel.classList.add('closing');
+    panel.setAttribute('aria-hidden', 'true');
+    launch.setAttribute('aria-expanded', 'false');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => { panel.classList.remove('open', 'closing'); }, 190);
+  }
 
   function availableData() {
     return Array.isArray(data) ? data : [];
@@ -131,22 +143,21 @@
   }
 
   launch.addEventListener('click', () => {
-    const opened = panel.classList.toggle('open');
-    panel.setAttribute('aria-hidden', String(!opened));
-    launch.setAttribute('aria-expanded', String(opened));
-    if (opened) search.focus();
+    if (closeTimer) clearTimeout(closeTimer);
+    if (panel.classList.contains('open') && !panel.classList.contains('closing')) { closePanel(); return; }
+    panel.classList.remove('closing');
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    launch.setAttribute('aria-expanded', 'true');
+    search.focus();
   });
   root.querySelector('.krip-demo-close').addEventListener('click', () => {
-    panel.classList.remove('open');
-    panel.setAttribute('aria-hidden', 'true');
-    launch.setAttribute('aria-expanded', 'false');
+    closePanel();
   });
   search.addEventListener('input', renderItems);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.classList.contains('open')) {
-      panel.classList.remove('open');
-      panel.setAttribute('aria-hidden', 'true');
-      launch.setAttribute('aria-expanded', 'false');
+      closePanel();
     }
   });
 
