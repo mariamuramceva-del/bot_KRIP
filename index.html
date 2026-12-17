@@ -41,6 +41,17 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 @keyframes burn{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1.08)}50%{opacity:.9;transform:scale(1.25) rotate(3deg)}100%{opacity:0;transform:scale(1.7) rotate(-8deg)}}
 @keyframes smoke{0%{opacity:0;transform:translateY(35px) scale(.5)}35%{opacity:.8}100%{opacity:0;transform:translateY(-100px) scale(1.8)}}
 @keyframes finalIn{to{opacity:1;transform:translateY(0)}}
+
+/* KRIP interaction/overlay hotfix */
+.modal{position:fixed!important;inset:0!important;z-index:999!important;display:none!important;overflow-y:auto!important;align-items:center!important;justify-content:center!important}
+.modal.show{display:grid!important}
+.modalbox{max-height:88vh!important;overflow-y:auto!important;overscroll-behavior:contain}
+.loader{position:fixed!important;inset:0!important;z-index:1000!important}
+.loader.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+body.modal-open{overflow:hidden!important}
+.krip-particle{pointer-events:none!important;z-index:0!important}
+header,main,footer{position:relative;z-index:1}
 </style>
 <style>
 /* KRIP portrait: steady image, no wobble/float */
@@ -107,7 +118,7 @@ function cardHtml(d,i){return `<button class="card" data-open="${i}"><div class=
 function render(id,arr){document.getElementById(id).innerHTML=arr.map(d=>cardHtml(d,data.indexOf(d))).join('')}
 render('featureGrid',data.filter(x=>x.type==='feature'));render('gameGrid',data.filter(x=>x.type==='game'));render('leaderGrid',data.filter(x=>x.type==='leader'));render('panelGrid',data.filter(x=>x.type==='panel'));
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');render('gameGrid',data.filter(x=>x.type==='game'&&(b.dataset.filter==='all'||x.cat===b.dataset.filter)))});
-const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').textContent=d.icon+' '+d.title;document.getElementById('modalContent').innerHTML=`<p>${d.full}</p><h3>Что входит</h3><div class="detailgrid">${d.items.map(x=>`<div class="detail"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${mockHtml(d)}`;modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').textContent=d.icon+' '+d.title;document.getElementById('modalContent').innerHTML=`<p>${d.full}</p><h3>Что входит</h3><div class="detailgrid">${d.items.map(x=>`<div class="detail"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${mockHtml(d)}`;modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
 document.addEventListener('click',e=>{
   const card=e.target.closest('[data-open]');
   if(card){const idx=Number(card.dataset.open);if(Number.isInteger(idx)&&data[idx])openModal(data[idx]);return;}
@@ -122,13 +133,13 @@ document.addEventListener('click',e=>{
   };
   r.textContent=responses[demo.dataset.demo]||`✨ Демонстрация действия «${demo.textContent.trim()}» для раздела ${d.title}.`;
 });
-function close(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';currentModalData=null;}document.getElementById('closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function close(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.body.style.overflow='';currentModalData=null;}document.getElementById('closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const WISH_API_URL=''; // Вставь URL развёрнутого KRIP wish-server сюда (см. README)
 document.getElementById('wishForm').addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('wishName').value.trim()||'не указан';const message=document.getElementById('wishText').value.trim();const notice=document.getElementById('wishNotice');if(!message){notice.textContent='Напиши пожелание перед отправкой.';return;}if(!WISH_API_URL){notice.textContent='Сервер отправки ещё не подключён. Пожелание не отправлено в Discord — настрой API URL по инструкции README.';return;}const btn=e.submitter;btn.disabled=true;notice.textContent='Отправляем пожелание в Discord…';try{const response=await fetch(WISH_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sender:name,wish:message})});const result=await response.json();if(!response.ok||result.ok!==true)throw new Error(result.error||('HTTP '+response.status));const scene=document.getElementById('wishScene');scene.classList.add('active');scene.classList.remove('animate');void scene.offsetWidth;scene.classList.add('animate');setTimeout(()=>{scene.classList.remove('active','animate');notice.textContent='✨ Ваше пожелание отправлено создателю KRIP в Discord!';document.getElementById('wishText').value='';},4400);}catch(err){notice.textContent='Не удалось доставить пожелание. Проверь URL сервера и попробуй снова.';}finally{btn.disabled=false;}});
 // Hide the intro loader after the page initializes (with a fail-safe timeout).
 function hideKripLoader(){const loader=document.getElementById("loader");if(loader)loader.classList.add("hide");}
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",()=>setTimeout(hideKripLoader,450));}else{setTimeout(hideKripLoader,450);}
-setTimeout(hideKripLoader,2500);
+setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
 </script>
 <script>
 (()=>{const body=document.body;document.getElementById('darkTheme').addEventListener('click',()=>body.classList.remove('light-mode'));document.getElementById('lightTheme').addEventListener('click',()=>body.classList.add('light-mode'));
