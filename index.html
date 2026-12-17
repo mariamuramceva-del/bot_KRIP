@@ -66,6 +66,32 @@ header,main,footer{position:relative;z-index:1}
 .profile-mock{display:flex;gap:12px;align-items:center}.shop-mock>div{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #ffffff12}.shop-mock small{color:#f0b232}
 .discord-mock .mockbuttons button,.discord-mock .demo-action{background:#4e5058;color:#f2f3f5;border:0;border-radius:4px;padding:9px 13px;cursor:pointer}.discord-mock .mockbuttons button:hover{background:#6d6f78}
 @media(max-width:600px){.mine-cell{padding:7px 0}.discord-mock{padding:10px!important}}
+
+/* Compact, non-overlapping theme and particle controls */
+.theme-widget{
+  position:fixed; right:14px; top:14px; z-index:1000;
+  display:flex; align-items:center; justify-content:flex-end; gap:5px;
+  width:auto; max-width:calc(100vw - 28px); padding:6px;
+  flex-wrap:nowrap; border-radius:14px;
+  background:rgba(15,18,27,.82); backdrop-filter:blur(10px);
+  box-sizing:border-box;
+}
+.theme-widget button{
+  padding:6px 9px!important; min-height:30px; font-size:11px!important;
+  line-height:1.15; white-space:nowrap; border-radius:9px!important;
+}
+.theme-widget .particle-choice{
+  padding:4px 7px; gap:4px; font-size:10px; white-space:nowrap;
+}
+.theme-widget .particle-choice select{
+  max-width:112px; width:112px; padding:4px 5px; font-size:10px;
+}
+@media(max-width:600px){
+  .theme-widget{top:8px;right:8px;gap:3px;padding:4px;max-width:calc(100vw - 16px)}
+  .theme-widget button{padding:5px 6px!important;font-size:10px!important}
+  .theme-widget .particle-choice{font-size:9px;padding:3px 4px}
+  .theme-widget .particle-choice select{width:88px;max-width:88px;font-size:9px}
+}
 </style>
 <style>
 /* KRIP portrait: steady image, no wobble/float */
@@ -79,6 +105,32 @@ header,main,footer{position:relative;z-index:1}
 .leader-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:10px 12px;background:#17112b;border:1px solid #ffffff12;border-radius:10px}
 .leader-row:nth-child(1){border-color:#f5c54266}.leader-row:nth-child(2){border-color:#b9c3d566}.leader-row:nth-child(3){border-color:#cd7f3266}
 @keyframes popin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Compact, non-overlapping theme and particle controls */
+.theme-widget{
+  position:fixed; right:14px; top:14px; z-index:1000;
+  display:flex; align-items:center; justify-content:flex-end; gap:5px;
+  width:auto; max-width:calc(100vw - 28px); padding:6px;
+  flex-wrap:nowrap; border-radius:14px;
+  background:rgba(15,18,27,.82); backdrop-filter:blur(10px);
+  box-sizing:border-box;
+}
+.theme-widget button{
+  padding:6px 9px!important; min-height:30px; font-size:11px!important;
+  line-height:1.15; white-space:nowrap; border-radius:9px!important;
+}
+.theme-widget .particle-choice{
+  padding:4px 7px; gap:4px; font-size:10px; white-space:nowrap;
+}
+.theme-widget .particle-choice select{
+  max-width:112px; width:112px; padding:4px 5px; font-size:10px;
+}
+@media(max-width:600px){
+  .theme-widget{top:8px;right:8px;gap:3px;padding:4px;max-width:calc(100vw - 16px)}
+  .theme-widget button{padding:5px 6px!important;font-size:10px!important}
+  .theme-widget .particle-choice{font-size:9px;padding:3px 4px}
+  .theme-widget .particle-choice select{width:88px;max-width:88px;font-size:9px}
+}
 </style>
 <style>
 /* Interactive background particles and floating appearance widget */
@@ -96,19 +148,58 @@ body.light-mode header{background:#ffffffdd}
 @media(max-width:650px){.theme-widget{top:auto;bottom:14px;right:12px;flex-direction:row}.theme-widget button{padding:8px 10px}}
 
 /* Letter hover: subtle individual character lift, only for short UI text */
-.letter-hover span.krip-letter{display:inline-block;transition:transform .16s ease,color .16s ease;text-shadow:none}
+.letter-hover span.krip-letter{display:inline-block;transition:transform .42s cubic-bezier(.2,.8,.2,1),color .35s ease,text-shadow .35s ease;text-shadow:none;will-change:transform}
 .letter-hover:hover span.krip-letter{color:var(--pink)}
-.letter-hover span.krip-letter:hover{transform:translateY(-3px) rotate(-3deg);color:#a7f3d0;text-shadow:0 0 10px #8b5cf688}
+ .letter-hover span.krip-letter:hover{transform:translateY(-4px) rotate(-4deg) scale(1.08);color:#a7f3d0;text-shadow:0 0 12px #8b5cf688}
+.letter-hover:hover span.krip-letter:nth-child(3n){transition-delay:25ms}.letter-hover:hover span.krip-letter:nth-child(3n+1){transition-delay:45ms}
+.discord-bot-face{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 15px;border-radius:14px;background:#171c25;border:1px solid #ffffff12;color:#e9edf4}
+.discord-bot-face .bot-avatar{width:58px;height:58px;border-radius:16px;position:relative;overflow:hidden;flex:0 0 auto;background:#293b2d}
+.discord-bot-face .bot-avatar img{width:100%;height:100%;object-fit:cover}
+.discord-bot-face .bot-avatar:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#0002)}
+.discord-bot-face .bot-name{font-weight:800}.discord-bot-face .bot-sub{font-size:12px;color:#aab2bf;margin-top:3px}
+.discord-bot-face.opening .bot-avatar{animation:botPop .55s cubic-bezier(.2,.8,.2,1)}
+.discord-bot-face.opening .bot-name{animation:botLaugh .7s ease}
+@keyframes botPop{0%{transform:scale(.6) rotate(-12deg)}65%{transform:scale(1.08) rotate(5deg)}100%{transform:scale(1)}}
+@keyframes botLaugh{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px)}50%{transform:translateY(1px)}75%{transform:translateY(-1px)}}
+.particle-choice select option{background:#171329;color:#eee}
+@media(max-width:700px){.theme-widget{position:relative;top:auto;right:auto;margin:8px auto;justify-content:center}.hero{padding-top:45px}.grid{grid-template-columns:1fr}.modalbox{width:min(94vw,700px)}}
+
 .theme-widget{gap:8px;max-width:min(360px,calc(100vw - 24px));flex-wrap:wrap}
 .particle-choice{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:12px}
 .particle-choice select{max-width:145px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px}
 .krip-particle{position:fixed;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#a78bfa;opacity:.5;pointer-events:none;z-index:0;contain:strict}
 @media(prefers-reduced-motion:reduce){.letter-hover span.krip-letter{transition:none}}
+
+/* Compact, non-overlapping theme and particle controls */
+.theme-widget{
+  position:fixed; right:14px; top:14px; z-index:1000;
+  display:flex; align-items:center; justify-content:flex-end; gap:5px;
+  width:auto; max-width:calc(100vw - 28px); padding:6px;
+  flex-wrap:nowrap; border-radius:14px;
+  background:rgba(15,18,27,.82); backdrop-filter:blur(10px);
+  box-sizing:border-box;
+}
+.theme-widget button{
+  padding:6px 9px!important; min-height:30px; font-size:11px!important;
+  line-height:1.15; white-space:nowrap; border-radius:9px!important;
+}
+.theme-widget .particle-choice{
+  padding:4px 7px; gap:4px; font-size:10px; white-space:nowrap;
+}
+.theme-widget .particle-choice select{
+  max-width:112px; width:112px; padding:4px 5px; font-size:10px;
+}
+@media(max-width:600px){
+  .theme-widget{top:8px;right:8px;gap:3px;padding:4px;max-width:calc(100vw - 16px)}
+  .theme-widget button{padding:5px 6px!important;font-size:10px!important}
+  .theme-widget .particle-choice{font-size:9px;padding:3px 4px}
+  .theme-widget .particle-choice select{width:88px;max-width:88px;font-size:9px}
+}
 </style></head>
 <body><aside class="theme-widget" aria-label="Переключение темы"><button id="darkTheme" type="button">🌙 Тёмная</button><button id="lightTheme" type="button">☀️ Светлая</button>
 <label class="particle-choice">✨ Частицы
 <select id="particleStyle" aria-label="Выбор эффекта частиц">
-<option value="follow">След за мышью</option><option value="spark">Искры</option><option value="snow">Снежинки</option><option value="bubbles">Пузырьки</option><option value="stars">Звёзды</option><option value="off">Без частиц</option>
+<option value="follow">След за мышью</option><option value="spark">Искры</option><option value="snow">Снежинки</option><option value="bubbles">Пузырьки</option><option value="stars">Звёзды</option><option value="firefly">Светлячки</option><option value="hearts">Сердечки</option><option value="comet">Кометы</option><option value="orbit">Орбитальный след</option><option value="off">Без частиц</option>
 </select></label></aside>
 <div class="loader" id="loader"><div class="loadbox"><div class="loadlogo">KRIP</div><div>Загружаем игровой портал</div><div class="loadbar"><i></i></div><small style="color:#aaa">Экономика · Игры · Сообщество</small></div></div>
 <header><div class="wrap"><nav><a class="logo" href="#top">K<span>R</span>IP</a><div class="links"><a href="#features">Возможности</a><a href="#games">Игры</a><a href="#leaders">Рейтинги</a><a href="#panels">Панели</a><a href="#creator">Создатель</a></div><a class="btn red" href="#invite">＋ Добавить бота</a></nav></div></header>
@@ -159,7 +250,7 @@ function cardHtml(d,i){return `<button class="card" data-open="${i}"><div class=
 function render(id,arr){document.getElementById(id).innerHTML=arr.map(d=>cardHtml(d,data.indexOf(d))).join('')}
 render('featureGrid',data.filter(x=>x.type==='feature'));render('gameGrid',data.filter(x=>x.type==='game'));render('leaderGrid',data.filter(x=>x.type==='leader'));render('panelGrid',data.filter(x=>x.type==='panel'));
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');render('gameGrid',data.filter(x=>x.type==='game'&&(b.dataset.filter==='all'||x.cat===b.dataset.filter)))});
-const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').textContent=d.icon+' '+d.title;document.getElementById('modalContent').innerHTML=`<p>${d.full}</p><h3>Что входит</h3><div class="detailgrid">${d.items.map(x=>`<div class="detail"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${mockHtml(d)}`;modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
+const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').textContent=d.icon+' '+d.title;document.getElementById('modalContent').innerHTML=`<div class="discord-bot-face opening"><div class="bot-avatar"><img src="krip.png" alt="KRIP"></div><div><div class="bot-name">KRIP <span style="color:#7aa6ff;font-size:11px">BOT</span></div><div class="bot-sub">Показывает демо-раздел в стиле Discord</div></div><p>${d.full}</p><h3>Что входит</h3><div class="detailgrid">${d.items.map(x=>`<div class="detail"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${mockHtml(d)}`;modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
 document.addEventListener('click',e=>{
   const card=e.target.closest('[data-open]');
   if(card){const idx=Number(card.dataset.open);if(Number.isInteger(idx)&&data[idx])openModal(data[idx]);return;}
@@ -204,20 +295,23 @@ setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
    nodes.forEach(node=>{const frag=document.createDocumentFragment(); for(const ch of node.nodeValue){if(ch===' '){frag.appendChild(document.createTextNode(' '));continue;}const s=document.createElement('span');s.className='krip-letter';s.textContent=ch;frag.appendChild(s);}node.parentNode.replaceChild(frag,node);});
  });
  const selector=document.getElementById('particleStyle');
- const dots=[];const N=24;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
+ const dots=[];const N=18;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
  for(let i=0;i<N;i++){const el=document.createElement('i');el.className='krip-particle';body.appendChild(el);dots.push({el,x:Math.random()*innerWidth,y:Math.random()*innerHeight,p:Math.random()*6.28,v:Math.random()*1.3});}
  function paint(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced||style==='off'){dots.forEach(d=>d.el.style.display='none');return;} dots.forEach((d,i)=>{d.el.style.display='block';let x,y;
   if(style==='follow'){x=mx+Math.sin(d.p)*((i%7)*7+15);y=my+Math.cos(d.p)*((i%6)*6+12);d.p+=.025;}
   else {d.x+=Math.sin(d.p)*d.v;d.y-=d.v;d.p+=.02;if(d.y<-10){d.y=innerHeight+10;d.x=Math.random()*innerWidth;}if(d.x<0||d.x>innerWidth)d.x=Math.random()*innerWidth;x=d.x;y=d.y;}
   d.el.style.transform=`translate3d(${x}px,${y}px,0)`;d.el.style.opacity=style==='snow'?'.65':'.4';
-  d.el.style.background=style==='snow'?'#e0f2fe':style==='bubbles'?'#67e8f9':style==='stars'?'#fde68a':style==='spark'?'#fb7185':'#a78bfa';
-  d.el.style.width=d.el.style.height=style==='bubbles'?'8px':style==='snow'?'6px':'4px';d.el.style.borderRadius=style==='snow'?'2px':'50%';
+  d.el.style.background=style==='snow'?'#e0f2fe':style==='bubbles'?'#67e8f9':style==='stars'?'#fde68a':style==='spark'?'#fb7185':style==='firefly'?'#bef264':style==='hearts'?'#fb7185':style==='comet'?'#38bdf8':style==='orbit'?'#c4b5fd':'#a78bfa';
+  d.el.style.boxShadow=['firefly','comet','orbit'].includes(style)?'0 0 12px '+d.el.style.background:'none';
+  d.el.textContent=style==='hearts'?'♥':style==='stars'?'✦':style==='comet'?'·':'';
+  d.el.style.fontSize=style==='hearts'?'10px':'5px';
+  d.el.style.width=d.el.style.height=style==='bubbles'?'8px':style==='snow'?'6px':style==='comet'?'3px':'4px';d.el.style.borderRadius=style==='snow'?'2px':'50%';
  });}
  function tick(){paint();raf=0;}
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(style==='follow'&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
  selector?.addEventListener('change',()=>{style=selector.value;paint();});
  // Background motion is throttled to ~20fps and pauses in hidden tabs.
- let last=0;function loop(t){if(document.hidden)return;if(t-last>50){paint();last=t;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+ let last=0;function loop(t){if(!document.hidden&&t-last>70){paint();last=t;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
  addEventListener('resize',()=>{mx=innerWidth/2;my=innerHeight/2;},{passive:true});
 })();
 </script></body>
