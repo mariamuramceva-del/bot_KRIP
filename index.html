@@ -246,11 +246,11 @@ else if(d.title.includes('Модерация')) fields='<div class="discord-fiel
 else if(d.type==='panel') fields='<div class="discord-field"><b>Выберите раздел</b><div class="mockbuttons"><button class="demo-action" data-demo="0">🎮 Казино</button><button class="demo-action" data-demo="1">🎁 Бонус</button><button class="demo-action" data-demo="2">📋 Основные</button></div></div>';
 return `<div class="modalmock discord-mock"><div class="mockhead"><div class="avatar">K</div><div><div class="mocktitle">KRIP BOT <span class="bot-tag">БОТ</span></div><div class="mocksub">Пример сообщения в Discord · #бот-команды</div></div></div><div class="embed"><h4>${d.icon} ${d.title}</h4><p>${content.replace(/\n/g,'<br>')}</p>${fields}<div class="mockbuttons">${actions.map((a,i)=>`<button class="demo-action" data-demo="${i}">${a}</button>`).join('')}</div><div class="demo-result" id="demoResult">Нажми Discord-кнопку ниже, чтобы посмотреть пример реакции.</div><p style="font-size:12px">Визуальная интерактивная демонстрация. Реальные действия выполняются в Discord-боте.</p></div></div>`;
 }
-function cardHtml(d,i){return `<button class="card" data-open="${i}"><div class="ico">${d.icon}</div><h3>${d.title}</h3><p>${d.desc}</p><span class="openhint">Подробнее ↗</span></button>`}
+function cardHtml(d,i){return `<button class="card" data-open="${i}"><div class="ico">${d.icon}</div><h3>${d.title}</h3><p>${d.desc}</p><span class="openhint">Подробнее <b>↗</b></span></button>`}
 function render(id,arr){document.getElementById(id).innerHTML=arr.map(d=>cardHtml(d,data.indexOf(d))).join('')}
 render('featureGrid',data.filter(x=>x.type==='feature'));render('gameGrid',data.filter(x=>x.type==='game'));render('leaderGrid',data.filter(x=>x.type==='leader'));render('panelGrid',data.filter(x=>x.type==='panel'));
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');render('gameGrid',data.filter(x=>x.type==='game'&&(b.dataset.filter==='all'||x.cat===b.dataset.filter)))});
-const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').textContent=d.icon+' '+d.title;document.getElementById('modalContent').innerHTML=`<div class="discord-bot-face opening"><div class="bot-avatar"><img src="krip.png" alt="KRIP"></div><div><div class="bot-name">KRIP <span style="color:#7aa6ff;font-size:11px">BOT</span></div><div class="bot-sub">Показывает демо-раздел в стиле Discord</div></div><p>${d.full}</p><h3>Что входит</h3><div class="detailgrid">${d.items.map(x=>`<div class="detail"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${mockHtml(d)}`;modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
+const modal=document.getElementById('modal');let currentModalData=null;function openModal(d){if(!d)return;currentModalData=d;document.getElementById('modalTitle').textContent=d.icon+' '+d.title;document.getElementById('modalContent').innerHTML=`<div class="detail-layout"><aside class="detail-sidebar"><div class="detail-brand"><div class="bot-avatar"><img src="krip.png" alt="KRIP"></div><div><b>KRIP BOT</b><small>Интерактивная демонстрация</small></div></div><p class="detail-summary">${d.full}</p><h3>Возможности раздела</h3><div class="detail-list">${d.items.map((x,i)=>`<div class="detail"><b><span>${String(i+1).padStart(2,'0')}</span> ${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></aside><div class="detail-main"><div class="demo-heading"><div><small>ПРЕДПРОСМОТР DISCORD</small><h3>Попробуй функции</h3></div><span class="demo-live">● ДЕМО-РЕЖИМ</span></div>${mockHtml(d)}</div></div>`;modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}
 document.addEventListener('click',e=>{
   const card=e.target.closest('[data-open]');
   if(card){const idx=Number(card.dataset.open);if(Number.isInteger(idx)&&data[idx])openModal(data[idx]);return;}
@@ -323,31 +323,7 @@ setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
 })();
 </script>
 <style>
-/* KRIP mascot interaction: eye-follow overlay + gentle laugh motion */
-.hero-mark{position:relative}
-.hero-mark img{animation:kripIdle 4s ease-in-out infinite;transform-origin:center bottom}
-.krip-eyes{position:absolute;left:50%;top:38%;width:32%;height:13%;transform:translateX(-50%);pointer-events:none}
-.krip-eye{position:absolute;width:18%;height:55%;border-radius:50%;background:#fff;box-shadow:0 0 4px #0005}
-.krip-eye:first-child{left:18%}.krip-eye:last-child{right:18%}
-.krip-pupil{position:absolute;left:38%;top:30%;width:35%;height:50%;background:#17251a;border-radius:50%;transition:transform .08s}
-.hero-mark.krip-laugh img{animation:kripLaugh .65s ease-in-out}
-@keyframes kripIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes kripLaugh{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-3deg) scale(1.03)}45%{transform:rotate(3deg) scale(1.04)}70%{transform:rotate(-2deg) scale(1.02)}}
-.krip-walker{position:fixed;right:auto;bottom:9px;left:-70px;width:48px;height:48px;border-radius:14px;overflow:hidden;border:1px solid #a855f7;background:#111;box-shadow:0 0 15px #8b5cf655;z-index:90;pointer-events:none;animation:kripWalkAcross 19s linear infinite}
-.krip-walker img{width:100%;height:100%;object-fit:cover;animation:kripStep .35s ease-in-out infinite alternate}
-@keyframes kripWalkAcross{0%{left:-60px;transform:scaleX(1)}48%{left:calc(100vw - 55px);transform:scaleX(1)}50%{left:calc(100vw - 55px);transform:scaleX(-1)}98%{left:-60px;transform:scaleX(-1)}100%{left:-60px;transform:scaleX(1)}}
-@keyframes kripStep{to{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.krip-walker,.hero-mark img{animation:none}}
-</style>
-<script>
-(()=>{const mark=document.querySelector('.hero-mark'),img=mark?.querySelector('img');if(!mark||!img)return;
-const eyes=document.createElement('div');eyes.className='krip-eyes';eyes.innerHTML='<i class="krip-eye"><b class="krip-pupil"></b></i><i class="krip-eye"><b class="krip-pupil"></b></i>';mark.appendChild(eyes);
-const pupils=eyes.querySelectorAll('.krip-pupil');addEventListener('mousemove',e=>{const r=img.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.42;const dx=Math.max(-4,Math.min(4,(e.clientX-cx)/35)),dy=Math.max(-3,Math.min(3,(e.clientY-cy)/35));pupils.forEach(p=>p.style.transform=`translate(${dx}px,${dy}px)`);},{passive:true});
-const laugh=()=>{mark.classList.remove('krip-laugh');void mark.offsetWidth;mark.classList.add('krip-laugh');setTimeout(()=>mark.classList.remove('krip-laugh'),700)};
-mark.addEventListener('click',laugh);setInterval(()=>{if(Math.random()<.35)laugh()},9000);
-const walker=document.createElement('div');walker.className='krip-walker';walker.setAttribute('aria-hidden','true');walker.innerHTML='<img src="krip.png" alt="">';document.body.appendChild(walker);
-})();
-</script>
+
 
 <style>
 /* Smooth, lightweight scrolling and responsive touch behavior */
@@ -371,5 +347,23 @@ section{scroll-margin-top:78px}
 @media(max-width:600px){.theme-widget{top:6px!important;right:6px!important;max-width:calc(100vw - 12px)!important;gap:2px!important;padding:3px!important}.theme-widget button{font-size:8px!important;padding:3px 4px!important}.theme-widget .particle-choice{font-size:8px!important;padding:2px 3px!important}.theme-widget .particle-choice select{width:88px!important;max-width:88px!important;font-size:8px!important}}
 @media(prefers-reduced-motion:reduce){.krip-particle{display:none!important}}
 </style>
+
+<style>
+/* KRIP quality pass: compact side controls + spacious interactive detail panel */
+.theme-widget{position:fixed!important;left:auto!important;right:10px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;z-index:1000!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;width:116px!important;max-width:116px!important;padding:7px!important;border:1px solid #a78bfa55!important;border-radius:14px!important;background:rgba(18,16,32,.92)!important;box-shadow:0 8px 26px #0005!important;backdrop-filter:blur(14px)}
+.theme-widget button{width:100%!important;min-height:28px!important;padding:5px 6px!important;font-size:10px!important;border-radius:8px!important;text-align:center}
+.theme-widget .particle-choice{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;padding:5px!important;font-size:10px!important;border-radius:9px!important}
+.theme-widget .particle-choice select{width:100%!important;max-width:none!important;padding:5px 4px!important;font-size:10px!important}
+.modal{padding:24px!important}.modalbox{width:min(1120px,96vw)!important;max-height:92vh!important;border-radius:22px!important}.modalhead{padding:18px 24px!important}.modalhead h2{font-size:24px!important}.modalcontent{padding:22px!important}
+.detail-layout{display:grid;grid-template-columns:minmax(245px,.78fr) minmax(0,1.55fr);gap:22px;align-items:start}.detail-sidebar,.detail-main{min-width:0}
+.detail-brand{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #a78bfa35;background:linear-gradient(135deg,#211735,#151020);border-radius:15px}.detail-brand .bot-avatar{width:48px;height:48px;flex:none;border-radius:13px;overflow:hidden;border:1px solid #a78bfa66}.detail-brand .bot-avatar img{width:100%;height:100%;object-fit:cover}.detail-brand b{display:block;font-size:15px}.detail-brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.detail-summary{font-size:14px!important;line-height:1.75!important;margin:15px 2px 18px!important}.detail-sidebar h3{font-size:15px;margin:0 0 10px!important}.detail-list{display:grid;gap:9px}.detail-list .detail{padding:11px 12px;background:linear-gradient(145deg,#171326,#100e1a);border-radius:11px}.detail-list .detail b{font-size:12px;margin-bottom:5px}.detail-list .detail b span{color:#b69aff;font-variant-numeric:tabular-nums;margin-right:4px}.detail-list .detail>span{font-size:11px;line-height:1.5}
+.detail-main{border:1px solid #a78bfa30;border-radius:17px;padding:15px;background:linear-gradient(145deg,#151123,#0e0b17)}.demo-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.demo-heading small{font-size:9px;letter-spacing:1.5px;color:#b9a2ff;font-weight:800}.demo-heading h3{font-size:19px;margin:4px 0 0!important}.demo-live{font-size:9px;letter-spacing:.6px;color:#9be7bd;border:1px solid #48bd8055;background:#48bd8015;border-radius:30px;padding:6px 9px;white-space:nowrap}
+.modalmock{margin:0!important;padding:14px!important;border-radius:13px!important}.modalmock .embed{padding:16px!important}.demo-result{min-height:56px;display:flex;align-items:center;font-size:13px;line-height:1.55}.discord-mock .mockbuttons button,.discord-mock .demo-action{min-height:38px;padding:9px 13px!important}.mine-grid{display:grid;grid-template-columns:repeat(5,minmax(34px,1fr));gap:6px;max-width:360px;margin:12px 0}.mine-cell{aspect-ratio:1;border:1px solid #a78bfa55;border-radius:7px;background:#28213b;color:white;cursor:pointer;font-size:16px}.mine-cell:hover{filter:brightness(1.35);transform:translateY(-1px)}
+.card{padding-bottom:54px}.openhint{display:inline-flex;align-items:center;gap:6px;border:1px solid #a78bfa55;background:#8b5cf61a;padding:7px 11px;border-radius:9px;right:18px;bottom:15px;font-weight:800}.openhint b{font-size:15px}.krip-eyes,.krip-eye,.krip-pupil{display:none!important}
+@media(max-width:850px){.detail-layout{grid-template-columns:1fr}.detail-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.theme-widget{right:6px!important;top:auto!important;bottom:12px!important;transform:none!important;width:100px!important;max-width:100px!important;padding:5px!important}.theme-widget button{font-size:9px!important;min-height:25px!important}.theme-widget .particle-choice,.theme-widget .particle-choice select{font-size:9px!important}.modal{padding:8px!important}.modalbox{width:100%!important;max-height:95vh!important}.modalcontent{padding:12px!important}.detail-list{grid-template-columns:1fr}.detail-main{padding:9px}.demo-heading h3{font-size:16px}}
+</style>
+
 </body>
 </html>
