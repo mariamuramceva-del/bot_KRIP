@@ -202,6 +202,28 @@ body.light-mode header{background:#ffffffdd}
 <optgroup label="Лёгкие эффекты"><option value="follow">След за мышью</option><option value="spark">Искры</option><option value="stars">Звёзды</option><option value="firefly">Светлячки</option><option value="comet">Кометы</option><option value="orbit">Орбитальный след</option><option value="magic">Магическая пыль</option></optgroup><optgroup label="Природа"><option value="snow">Снежинки</option><option value="bubbles">Пузырьки</option><option value="hearts">Сердечки</option><option value="sakura">Лепестки сакуры</option><option value="leaves">Осенние листья</option><option value="rain">Тихий дождь</option><option value="aurora">Северное сияние</option></optgroup><optgroup label="Весёлые"><option value="confetti">Конфетти</option><option value="matrix">Неоновые символы</option><option value="diamonds">Алмазы</option><option value="spiral">Спираль</option><option value="fire">Огоньки</option></optgroup><option value="off">Без частиц</option>
 </select></label></aside>
 <div class="loader" id="loader"><div class="loadbox"><div class="loadlogo">KRIP</div><div>Загружаем игровой портал</div><div class="loadbar"><i></i></div><small style="color:#aaa">Экономика · Игры · Сообщество</small></div></div>
+<script>
+// Independent loader failsafe: runs before the main interactive scripts.
+(function () {
+  function dismissKripLoader() {
+    var loader = document.getElementById('loader');
+    if (!loader) return;
+    loader.classList.add('hide');
+    loader.style.opacity = '0';
+    loader.style.visibility = 'hidden';
+    loader.style.pointerEvents = 'none';
+  }
+  setTimeout(dismissKripLoader, 1200);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(dismissKripLoader, 250);
+    }, { once: true });
+  } else {
+    setTimeout(dismissKripLoader, 250);
+  }
+  window.addEventListener('load', dismissKripLoader, { once: true });
+})();
+</script>
 <header><div class="wrap"><nav><a class="logo" href="#top">K<span>R</span>IP</a><div class="links"><a href="#features">Возможности</a><a href="#games">Игры</a><a href="#leaders">Рейтинги</a><a href="#panels">Панели</a><a href="#creator">Создатель</a></div><a class="btn red" href="#invite">＋ Добавить бота</a></nav></div></header>
 <main id="top"><section class="hero"><div class="wrap"><span class="tag">DISCORD BOT · ECONOMY · GAMES</span><h1>Твой сервер.<br><em>Твои правила.</em></h1><p>KRIP — игровой Discord-бот с виртуальной экономикой, казино, ежедневными наградами, рейтингами, активностью и инструментами для сообщества.</p><div class="actions"><a class="btn" href="#invite">＋ Добавить KRIP</a><a class="btn alt" href="#features">Изучить возможности ↓</a></div><div class="hero-mark"><img src="krip.png" alt="Зелёный маскот KRIP"></div></div></section>
 <section id="features"><div class="wrap"><div class="head"><h2>Возможности KRIP</h2><p>Нажми на любую карточку — откроется подробное описание и пример того, как это выглядит в Discord.</p></div><div class="grid" id="featureGrid"></div></div></section>
@@ -394,9 +416,9 @@ header,main,footer,.hero,.section,.grid,.card,.theme-widget{position:relative;z-
  const layer=document.createElement('div');layer.className='krip-sakura-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
  const treeSvg=(flip)=>`<svg viewBox="0 0 220 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="bark${flip}" x1="0" x2="1"><stop stop-color="#493044"/><stop offset=".5" stop-color="#9b6477"/><stop offset="1" stop-color="#392338"/></linearGradient></defs><g fill="none" stroke="url(#bark${flip})" stroke-linecap="round"><path stroke-width="18" d="M${flip?195:25} 530 Q${flip?155:70} 400 ${flip?150:85} 300 Q${flip?115:125} 205 ${flip?45:175} 105"/><path stroke-width="10" d="M${flip?150:85} 300 Q${flip?90:130} 235 ${flip?45:175} 210 M${flip?125:105} 245 Q${flip?165:65} 185 ${flip?185:35} 145 M${flip?85:135} 365 Q${flip?45:175} 310 ${flip?22:198} 280 M${flip?165:55} 185 Q${flip?150:70} 125 ${flip?125:95} 65"/><path stroke-width="6" d="M${flip?45:175} 210 L${flip?18:202} 165 M${flip?185:35} 145 L${flip?202:18} 105 M${flip?22:198} 280 L${flip?5:215} 245 M${flip?125:95} 65 L${flip?105:115} 25"/></g><g fill="#f5a9ca" opacity=".8"><circle cx="${flip?45:175}" cy="105" r="31"/><circle cx="${flip?185:35}" cy="145" r="28"/><circle cx="${flip?22:198}" cy="280" r="26"/><circle cx="${flip?125:95}" cy="65" r="32"/><circle cx="${flip?92:128}" cy="205" r="34"/></g><g fill="#ffd5e5" opacity=".7"><circle cx="${flip?36:184}" cy="94" r="9"/><circle cx="${flip?176:44}" cy="135" r="8"/><circle cx="${flip?100:120}" cy="195" r="10"/><circle cx="${flip?18:202}" cy="272" r="8"/></g></svg>`;
  const left=document.createElement('div'),right=document.createElement('div');left.className='krip-sakura-tree left';right.className='krip-sakura-tree right';left.innerHTML=treeSvg(false);right.innerHTML=treeSvg(true);layer.append(left,right);
- const leaves=[];const count=86;let mx=-1000,my=-1000,active=false,last=0,raf=0;
+ const leaves=[];const count=190;let mx=-1000,my=-1000,active=false,last=0,raf=0;
  const rand=(a,b)=>a+Math.random()*(b-a);
- for(let i=0;i<count;i++){const el=document.createElement('i');el.className='krip-sakura-petal';layer.appendChild(el);const side=Math.random()<.5?'left':'right';leaves.push({el,x:side==='left'?rand(2,18):rand(82,98),y:rand(-10,110),vx:rand(-.05,.05),vy:rand(.12,.3),rot:rand(0,360),spin:rand(-1.5,1.5),size:rand(8,15)});el.style.width='var(--leaf-size)';el.style.height='var(--leaf-size)';el.style.setProperty('--leaf-size',rand(8,15)+'px');}
+ for(let i=0;i<count;i++){const el=document.createElement('i');el.className='krip-sakura-petal';layer.appendChild(el);const side=Math.random()<.5?'left':'right';const x= Math.random()<.62?(side==='left'?rand(2,28):rand(72,98)):rand(8,92);leaves.push({el,x,y:rand(-10,110),vx:rand(-.05,.05),vy:rand(.12,.3),rot:rand(0,360),spin:rand(-1.5,1.5),size:rand(8,15)});el.style.width='var(--leaf-size)';el.style.height='var(--leaf-size)';el.style.setProperty('--leaf-size',rand(8,15)+'px');}
  function frame(t){if(document.hidden){raf=0;return;}if(t-last>32){const w=innerWidth,h=innerHeight;for(const l of leaves){let x=l.x*w/100,y=l.y*h/100;const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy)||1;if(active&&d<125){const f=(125-d)/125*.8;l.vx+=(dx/d)*f*.08;l.vy+=(dy/d)*f*.08;}l.vx+=(Math.sin(t*.0007+l.rot)*.0015);l.x+=l.vx;l.y+=l.vy;l.vx*=.992;l.vy=Math.max(.08,Math.min(.42,l.vy*.999));l.rot+=l.spin;if(l.y>108||l.x<-5||l.x>105){l.x=Math.random()<.5?rand(1,17):rand(83,99);l.y=-rand(2,35);l.vx=rand(-.06,.06);l.vy=rand(.12,.3);}l.el.style.transform=`translate3d(${l.x}vw,${l.y}vh,0) rotate(${l.rot}deg)`;l.el.style.opacity='.78';}last=t;}raf=requestAnimationFrame(frame);}
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;active=true;if(!raf)raf=requestAnimationFrame(frame);},{passive:true});addEventListener('mouseleave',()=>active=false,{passive:true});addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(frame);},{passive:true});raf=requestAnimationFrame(frame);
 })();
