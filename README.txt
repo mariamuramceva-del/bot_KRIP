@@ -1,4 +1,6 @@
-KRIP site configured with creator Discord user ID 516295918396375052.
-Upload index.html and krip.png to the root of your GitHub Pages repository.
-
-IMPORTANT: Website-only HTML cannot send direct messages to a Discord user. To deliver suggestions to creator DM, configure a secure backend/server endpoint and a Discord bot token on that server (never in frontend JavaScript). The current suggestion form does not actually DM the creator.
+KRIP Website redesign prototype
+- Open index.html locally or deploy the folder to Netlify.
+- Replace YOUR_BOT_ID in the Discord OAuth2 invite URL with your Discord application's Client ID.
+- The Bunker page is a frontend demo/local state prototype. For real multiplayer, rooms across browsers, invite codes, synchronized votes and persistence, add a backend (e.g. Supabase/Firebase/Node WebSocket) and connect it.
+- Commands/features were listed based on uploaded KRIP Python source. Check command aliases and server-specific setup before publishing.
+- Sakura canvas particles are lightweight, capped at 55, DPR capped at 1.5, redraw throttled to ~30fps, and disabled for prefers-reduced-motion.
