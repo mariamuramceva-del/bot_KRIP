@@ -302,23 +302,24 @@ setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
    nodes.forEach(node=>{const frag=document.createDocumentFragment(); for(const ch of node.nodeValue){if(ch===' '){frag.appendChild(document.createTextNode(' '));continue;}const s=document.createElement('span');s.className='krip-letter';s.textContent=ch;frag.appendChild(s);}node.parentNode.replaceChild(frag,node);});
  });
  const selector=document.getElementById('particleStyle');
- const dots=[];const N=42;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
+ const dots=[];const N=64;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow',pointerActive=false,lastFrame=0;
  const palettes={spark:'#fbbf24',snow:'#dbeafe',bubbles:'#7dd3fc',stars:'#fde68a',firefly:'#bef264',hearts:'#fb7185',comet:'#7dd3fc',orbit:'#c4b5fd',magic:'#d8b4fe',sakura:'#f9a8d4',leaves:'#a3e635',rain:'#93c5fd',aurora:'#5eead4',confetti:'#f9a8d4',matrix:'#86efac',diamonds:'#67e8f9',spiral:'#c4b5fd',fire:'#fb923c',follow:'#c4b5fd'};
  const glyphs={stars:'✦',hearts:'♥',comet:'·',magic:'✧',sakura:'✿',leaves:'🍃',confetti:'✦',matrix:'01',diamonds:'◆',spiral:'✧',fire:'•'};
- for(let i=0;i<N;i++){const el=document.createElement('i');el.className='krip-particle';body.appendChild(el);dots.push({el,x:Math.random()*innerWidth,y:Math.random()*innerHeight,p:Math.random()*6.28,v:.25+Math.random()*.42});}
- function paint(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced||style==='off'){dots.forEach(d=>d.el.style.display='none');return;}dots.forEach((d,i)=>{d.el.style.display='block';let x,y;const drift=Math.sin(d.p)*.45;
-  if(style==='follow'){x=mx+Math.sin(d.p)*((i%4)*8+10);y=my+Math.cos(d.p)*((i%4)*7+9);d.p+=.035;}
-  else {d.x+=drift+(style==='rain'?0:Math.sin(d.p*.7)*.18);d.y+=style==='rain'?d.v*2.2:style==='aurora'?Math.sin(d.p)*.22-d.v*.25:-d.v*.45;d.p+=.035;if(d.y<-12||d.y>innerHeight+12){d.y=style==='rain'?-8:innerHeight+8;d.x=Math.random()*innerWidth;}if(d.x<-12||d.x>innerWidth+12)d.x=Math.random()*innerWidth;x=d.x;y=d.y;}
-  const color=palettes[style]||'#c4b5fd';d.el.style.color=color;d.el.style.background=['hearts','stars','comet','magic','sakura','leaves','confetti','matrix','diamonds','spiral','fire'].includes(style)?'transparent':color;
-  d.el.style.boxShadow=['firefly','comet','orbit','magic','aurora','fire'].includes(style)?`0 0 13px ${color}, 0 0 22px ${color}88`:'none';d.el.textContent=glyphs[style]||'';
-  d.el.style.fontSize=style==='matrix'?'12px':(['hearts','stars','magic','sakura','leaves','confetti','diamonds','spiral'].includes(style)?'15px':'9px');
-  const size=style==='bubbles'?9:style==='snow'?6:style==='rain'?4:6;d.el.style.width=d.el.style.height=size+'px';d.el.style.borderRadius=style==='snow'?'2px':style==='diamonds'?'1px':'50%';d.el.style.opacity=style==='follow'?'.78':style==='rain'?'.72':'.82';
-  if(style==='diamonds')d.el.style.transform=`translate3d(${x}px,${y}px,0) rotate(45deg)`;else d.el.style.transform=`translate3d(${x}px,${y}px,0)`;
- });}
- function tick(){paint();raf=0;}
- addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(style==='follow'&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
- selector?.addEventListener('change',()=>{style=selector.value;paint();if(style!=='follow'&&style!=='off')requestAnimationFrame(loop);});
- let last=0;function loop(t){if(style!=='follow'&&!document.hidden&&t-last>150){paint();last=t;}if(style==='follow'||document.hidden)return;requestAnimationFrame(loop);}requestAnimationFrame(loop);
+ for(let i=0;i<N;i++){const el=document.createElement('i');el.className='krip-particle';body.appendChild(el);dots.push({el,x:Math.random()*innerWidth,y:Math.random()*innerHeight,p:Math.random()*6.28,v:.18+Math.random()*.38,vx:0,vy:0});}
+ function paint(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced||style==='off'){dots.forEach(d=>d.el.style.display='none');return;}const color=palettes[style]||'#c4b5fd';
+  dots.forEach((d,i)=>{d.el.style.display='block';let x,y;const dx=d.x-mx,dy=d.y-my,dist=Math.hypot(dx,dy)||1;if(pointerActive&&dist<145){const force=(145-dist)/145*.95;d.vx+=(dx/dist)*force;d.vy+=(dy/dist)*force;}
+   if(style==='follow'){const a=d.p+i*.63;const tx=mx+Math.cos(a)*((i%7)*7+12),ty=my+Math.sin(a)*((i%7)*6+10);d.x+=(tx-d.x)*.22;d.y+=(ty-d.y)*.22;d.p+=.018;}
+   else{d.x+=Math.sin(d.p)*.22+(style==='rain'?0:Math.sin(d.p*.7)*.12)+d.vx;d.y+=(style==='rain'?d.v*1.6:style==='aurora'?.02:-d.v*.28)+d.vy;d.p+=.018;d.vx*=.91;d.vy*=.91;if(d.y<-20||d.y>innerHeight+20){d.y=style==='rain'?-10:innerHeight+10;d.x=Math.random()*innerWidth;}if(d.x<-20||d.x>innerWidth+20)d.x=Math.random()*innerWidth;}
+   x=d.x;y=d.y;d.el.style.color=color;d.el.style.background=['hearts','stars','comet','magic','sakura','leaves','confetti','matrix','diamonds','spiral','fire'].includes(style)?'transparent':color;
+   d.el.style.boxShadow=['firefly','comet','orbit','magic','aurora','fire'].includes(style)?`0 0 13px ${color},0 0 22px ${color}88`:'none';d.el.textContent=glyphs[style]||'';d.el.style.fontSize=style==='matrix'?'12px':(['hearts','stars','magic','sakura','leaves','confetti','diamonds','spiral'].includes(style)?'15px':'9px');
+   const size=style==='bubbles'?9:style==='snow'?6:style==='rain'?4:6;d.el.style.width=d.el.style.height=size+'px';d.el.style.borderRadius=style==='snow'?'2px':style==='diamonds'?'1px':'50%';d.el.style.opacity=style==='follow'?'.82':'.82';d.el.style.transform=style==='diamonds'?`translate3d(${x}px,${y}px,0) rotate(45deg)`:`translate3d(${x}px,${y}px,0)`;
+  });}
+ function loop(t){if(document.hidden){raf=0;return;}if(t-lastFrame>=32){paint();lastFrame=t;}raf=requestAnimationFrame(loop);}
+ function start(){if(!raf)raf=requestAnimationFrame(loop);}start();
+ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;pointerActive=true;start();},{passive:true});
+ addEventListener('mouseleave',()=>{pointerActive=false;},{passive:true});
+ selector?.addEventListener('change',()=>{style=selector.value;paint();start();});
+ addEventListener('visibilitychange',()=>{if(!document.hidden)start();},{passive:true});
  addEventListener('resize',()=>{mx=innerWidth/2;my=innerHeight/2;},{passive:true});
 })();
 </script>
@@ -389,24 +390,34 @@ header,main,footer,.hero,.section,.grid,.card,.theme-widget{position:relative;z-
 </style>
 <script id="krip-sakura-init">
 (()=>{
- const make=()=>{
-  if(document.querySelector('.krip-sakura-layer'))return;
-  const layer=document.createElement('div');layer.className='krip-sakura-layer';layer.setAttribute('aria-hidden','true');
-  const rand=(a,b)=>Math.random()*(b-a)+a;
-  for(let i=0;i<64;i++){
-   const petal=document.createElement('i');petal.className='krip-sakura-petal';
-   const side=Math.random()<.5; const x=side?rand(1,16):rand(84,99);
-   petal.style.setProperty('--x',x+'vw');petal.style.setProperty('--size',rand(9,17)+'px');
-   petal.style.setProperty('--alpha',rand(.38,.76));petal.style.setProperty('--rot',rand(0,360)+'deg');
-   petal.style.setProperty('--duration',rand(10,19)+'s');petal.style.setProperty('--delay',(-rand(0,19))+'s');
-   petal.style.setProperty('--sway',rand(18,65)+'px');layer.appendChild(petal);
-  }
-  document.body.prepend(layer);
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',make,{once:true});else make();
- // Keep native wheel scrolling available; only stop propagation from the decorative layer (not default scrolling).
+ if(document.querySelector('.krip-sakura-layer'))return;
+ const layer=document.createElement('div');layer.className='krip-sakura-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+ const treeSvg=(flip)=>`<svg viewBox="0 0 220 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="bark${flip}" x1="0" x2="1"><stop stop-color="#493044"/><stop offset=".5" stop-color="#9b6477"/><stop offset="1" stop-color="#392338"/></linearGradient></defs><g fill="none" stroke="url(#bark${flip})" stroke-linecap="round"><path stroke-width="18" d="M${flip?195:25} 530 Q${flip?155:70} 400 ${flip?150:85} 300 Q${flip?115:125} 205 ${flip?45:175} 105"/><path stroke-width="10" d="M${flip?150:85} 300 Q${flip?90:130} 235 ${flip?45:175} 210 M${flip?125:105} 245 Q${flip?165:65} 185 ${flip?185:35} 145 M${flip?85:135} 365 Q${flip?45:175} 310 ${flip?22:198} 280 M${flip?165:55} 185 Q${flip?150:70} 125 ${flip?125:95} 65"/><path stroke-width="6" d="M${flip?45:175} 210 L${flip?18:202} 165 M${flip?185:35} 145 L${flip?202:18} 105 M${flip?22:198} 280 L${flip?5:215} 245 M${flip?125:95} 65 L${flip?105:115} 25"/></g><g fill="#f5a9ca" opacity=".8"><circle cx="${flip?45:175}" cy="105" r="31"/><circle cx="${flip?185:35}" cy="145" r="28"/><circle cx="${flip?22:198}" cy="280" r="26"/><circle cx="${flip?125:95}" cy="65" r="32"/><circle cx="${flip?92:128}" cy="205" r="34"/></g><g fill="#ffd5e5" opacity=".7"><circle cx="${flip?36:184}" cy="94" r="9"/><circle cx="${flip?176:44}" cy="135" r="8"/><circle cx="${flip?100:120}" cy="195" r="10"/><circle cx="${flip?18:202}" cy="272" r="8"/></g></svg>`;
+ const left=document.createElement('div'),right=document.createElement('div');left.className='krip-sakura-tree left';right.className='krip-sakura-tree right';left.innerHTML=treeSvg(false);right.innerHTML=treeSvg(true);layer.append(left,right);
+ const leaves=[];const count=86;let mx=-1000,my=-1000,active=false,last=0,raf=0;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ for(let i=0;i<count;i++){const el=document.createElement('i');el.className='krip-sakura-petal';layer.appendChild(el);const side=Math.random()<.5?'left':'right';leaves.push({el,x:side==='left'?rand(2,18):rand(82,98),y:rand(-10,110),vx:rand(-.05,.05),vy:rand(.12,.3),rot:rand(0,360),spin:rand(-1.5,1.5),size:rand(8,15)});el.style.width='var(--leaf-size)';el.style.height='var(--leaf-size)';el.style.setProperty('--leaf-size',rand(8,15)+'px');}
+ function frame(t){if(document.hidden){raf=0;return;}if(t-last>32){const w=innerWidth,h=innerHeight;for(const l of leaves){let x=l.x*w/100,y=l.y*h/100;const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy)||1;if(active&&d<125){const f=(125-d)/125*.8;l.vx+=(dx/d)*f*.08;l.vy+=(dy/d)*f*.08;}l.vx+=(Math.sin(t*.0007+l.rot)*.0015);l.x+=l.vx;l.y+=l.vy;l.vx*=.992;l.vy=Math.max(.08,Math.min(.42,l.vy*.999));l.rot+=l.spin;if(l.y>108||l.x<-5||l.x>105){l.x=Math.random()<.5?rand(1,17):rand(83,99);l.y=-rand(2,35);l.vx=rand(-.06,.06);l.vy=rand(.12,.3);}l.el.style.transform=`translate3d(${l.x}vw,${l.y}vh,0) rotate(${l.rot}deg)`;l.el.style.opacity='.78';}last=t;}raf=requestAnimationFrame(frame);}
+ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;active=true;if(!raf)raf=requestAnimationFrame(frame);},{passive:true});addEventListener('mouseleave',()=>active=false,{passive:true});addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(frame);},{passive:true});raf=requestAnimationFrame(frame);
 })();
 </script>
 
 </body>
+
+<style id="krip-final-performance-and-sakura">
+/* Native browser wheel scrolling: no scripted/smooth easing or scroll interception. */
+html{scroll-behavior:auto!important;scroll-padding-top:78px}
+body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important}
+.modal,.modalbox{scroll-behavior:auto!important;-webkit-overflow-scrolling:touch!important}
+.krip-sakura-layer{position:fixed;inset:0;z-index:0;pointer-events:none!important;overflow:hidden;contain:strict}
+.krip-sakura-tree{position:absolute;bottom:-4vh;width:clamp(105px,17vw,220px);height:min(78vh,650px);opacity:.28;filter:drop-shadow(0 0 12px #f4a6ce44);pointer-events:none}
+.krip-sakura-tree.left{left:-3vw}.krip-sakura-tree.right{right:-3vw;transform:scaleX(-1)}
+.krip-sakura-tree svg{width:100%;height:100%;overflow:visible}
+.krip-sakura-petal{position:absolute;left:0;top:0;display:block;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#ffe0ec,#ef8db8 68%,#d9689a);box-shadow:0 0 7px #f5a9ca66;pointer-events:none!important;will-change:transform;contain:strict}
+.krip-particle{pointer-events:none!important;z-index:0!important;will-change:transform}
+header,main,footer{position:relative;z-index:1}
+@media(max-width:700px){.krip-sakura-tree{width:105px;height:52vh;opacity:.2}.krip-sakura-tree.left{left:-34px}.krip-sakura-tree.right{right:-34px}}
+@media(prefers-reduced-motion:reduce){.krip-sakura-tree,.krip-sakura-petal{display:none!important}}
+</style>
+
 </html>
