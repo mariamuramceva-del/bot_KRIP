@@ -302,7 +302,7 @@ setTimeout(hideKripLoader,2500);window.addEventListener("load",hideKripLoader);
    nodes.forEach(node=>{const frag=document.createDocumentFragment(); for(const ch of node.nodeValue){if(ch===' '){frag.appendChild(document.createTextNode(' '));continue;}const s=document.createElement('span');s.className='krip-letter';s.textContent=ch;frag.appendChild(s);}node.parentNode.replaceChild(frag,node);});
  });
  const selector=document.getElementById('particleStyle');
- const dots=[];const N=14;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
+ const dots=[];const N=42;let mx=innerWidth*.5,my=innerHeight*.5,raf=0,style=selector?.value||'follow';
  const palettes={spark:'#fbbf24',snow:'#dbeafe',bubbles:'#7dd3fc',stars:'#fde68a',firefly:'#bef264',hearts:'#fb7185',comet:'#7dd3fc',orbit:'#c4b5fd',magic:'#d8b4fe',sakura:'#f9a8d4',leaves:'#a3e635',rain:'#93c5fd',aurora:'#5eead4',confetti:'#f9a8d4',matrix:'#86efac',diamonds:'#67e8f9',spiral:'#c4b5fd',fire:'#fb923c',follow:'#c4b5fd'};
  const glyphs={stars:'✦',hearts:'♥',comet:'·',magic:'✧',sakura:'✿',leaves:'🍃',confetti:'✦',matrix:'01',diamonds:'◆',spiral:'✧',fire:'•'};
  for(let i=0;i<N;i++){const el=document.createElement('i');el.className='krip-particle';body.appendChild(el);dots.push({el,x:Math.random()*innerWidth,y:Math.random()*innerHeight,p:Math.random()*6.28,v:.25+Math.random()*.42});}
@@ -364,6 +364,49 @@ section{scroll-margin-top:78px}
 @media(max-width:850px){.detail-layout{grid-template-columns:1fr}.detail-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.theme-widget{right:6px!important;top:auto!important;bottom:12px!important;transform:none!important;width:100px!important;max-width:100px!important;padding:5px!important}.theme-widget button{font-size:9px!important;min-height:25px!important}.theme-widget .particle-choice,.theme-widget .particle-choice select{font-size:9px!important}.modal{padding:8px!important}.modalbox{width:100%!important;max-height:95vh!important}.modalcontent{padding:12px!important}.detail-list{grid-template-columns:1fr}.detail-main{padding:9px}.demo-heading h3{font-size:16px}}
 </style>
+
+
+<style id="krip-scroll-sakura-fix">
+/* Natural page scrolling: wheel works on the page and inside long detail dialogs. */
+html{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:smooth}
+body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:visible!important;overscroll-behavior-y:auto!important}
+body.modal-open{overflow-x:hidden!important;overflow-y:auto!important}
+.modal{position:fixed!important;inset:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;align-items:start!important;padding:3vh 18px!important}
+.modalbox{max-height:90vh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
+.modalcontent{overflow:visible!important}
+/* Sakura stays behind every readable/control layer and never catches pointer input. */
+.krip-sakura-layer{position:fixed;inset:0;z-index:0;pointer-events:none!important;overflow:hidden;contain:strict}
+.krip-sakura-petal{position:absolute;top:-35px;left:var(--x);width:var(--size);height:calc(var(--size)*.72);border-radius:100% 0 100% 0;
+ background:linear-gradient(135deg,#fff0f5 0%,#ffb7d1 42%,#e96a9b 100%);opacity:var(--alpha);filter:drop-shadow(0 1px 5px #f08ab755);
+ transform:rotate(var(--rot));animation:kripSakuraFall var(--duration) var(--delay) linear infinite;will-change:transform}
+@keyframes kripSakuraFall{0%{transform:translate3d(0,-6vh,0) rotate(var(--rot));}25%{transform:translate3d(var(--sway),25vh,0) rotate(calc(var(--rot) + 100deg));}50%{transform:translate3d(calc(var(--sway)*-.65),52vh,0) rotate(calc(var(--rot) + 210deg));}75%{transform:translate3d(var(--sway),78vh,0) rotate(calc(var(--rot) + 300deg));}100%{transform:translate3d(0,112vh,0) rotate(calc(var(--rot) + 420deg));}}
+header,main,footer,.hero,.section,.grid,.card,.theme-widget{position:relative;z-index:1}
+.theme-widget{z-index:1000!important}
+.modal{z-index:1100!important}
+.krip-sakura-layer{z-index:0!important}
+@media(max-width:700px){.modal{padding:10px 8px!important}.modalbox{max-height:94vh!important}}
+@media(prefers-reduced-motion:reduce){.krip-sakura-petal{animation:none!important;display:none!important}}
+</style>
+<script id="krip-sakura-init">
+(()=>{
+ const make=()=>{
+  if(document.querySelector('.krip-sakura-layer'))return;
+  const layer=document.createElement('div');layer.className='krip-sakura-layer';layer.setAttribute('aria-hidden','true');
+  const rand=(a,b)=>Math.random()*(b-a)+a;
+  for(let i=0;i<64;i++){
+   const petal=document.createElement('i');petal.className='krip-sakura-petal';
+   const side=Math.random()<.5; const x=side?rand(1,16):rand(84,99);
+   petal.style.setProperty('--x',x+'vw');petal.style.setProperty('--size',rand(9,17)+'px');
+   petal.style.setProperty('--alpha',rand(.38,.76));petal.style.setProperty('--rot',rand(0,360)+'deg');
+   petal.style.setProperty('--duration',rand(10,19)+'s');petal.style.setProperty('--delay',(-rand(0,19))+'s');
+   petal.style.setProperty('--sway',rand(18,65)+'px');layer.appendChild(petal);
+  }
+  document.body.prepend(layer);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',make,{once:true});else make();
+ // Keep native wheel scrolling available; only stop propagation from the decorative layer (not default scrolling).
+})();
+</script>
 
 </body>
 </html>
