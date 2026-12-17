@@ -1,1 +1,4 @@
-Обновлённый сайт KRIP. Загрузи index.html и krip.png в корень репозитория GitHub Pages.\nФорма пожеланий больше не открывает Discord и копирует текст. Для реальной автоматической отправки в личные сообщения Discord нужен backend/бот; нельзя безопасно отправлять секреты Discord из статического сайта.
+KRIP site configured with creator Discord user ID 516295918396375052.
+Upload index.html and krip.png to the root of your GitHub Pages repository.
+
+IMPORTANT: Website-only HTML cannot send direct messages to a Discord user. To deliver suggestions to creator DM, configure a secure backend/server endpoint and a Discord bot token on that server (never in frontend JavaScript). The current suggestion form does not actually DM the creator.
